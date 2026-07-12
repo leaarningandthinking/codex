@@ -178,7 +178,7 @@
 
     return main + `
       <li class="nav-dropdown" id="navDev">
-        <button class="${triggerCls}" type="button" aria-expanded="false">开发者 ▾</button>
+        <button class="${triggerCls}" type="button" aria-expanded="false">开发者</button>
         <div class="nav-submenu">${subItems}</div>
       </li>`;
   }
