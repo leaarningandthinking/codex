@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>桌面 App 下载与安装 | Codex 中文文档站</title>
+  <meta name="description" content="Codex 桌面 App 下载与安装：macOS 拖拽安装、Windows 商店离线装法（ProductId 9PLM9XGG6VKS）、登录与套餐限制、安装后验证。" />
+  <link rel="canonical" href="https://codex.hermesai.top/start-02.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Codex 桌面 App 下载与安装" />
+  <meta property="og:url" content="https://codex.hermesai.top/start-02.html" />
+  <meta name="robots" content="index, follow" />
+  <link rel="stylesheet" href="assets/site.css" />
+</head>
+<body>
+<div id="nav-mount"></div>
+
+<div class="content">
+  <nav class="breadcrumb"><a href="/index.html">首页</a><span class="sep">/</span><a href="/start.html">快速上手</a><span class="sep">/</span><span class="current">桌面 App 安装</span></nav>
+
+  <div class="post-hero">
+    <span class="post-eyebrow">快速上手 · 第 2 步</span>
+    <h1>Codex 桌面 App 下载与安装</h1>
+    <div class="post-meta"><span>官方资料核对 2026-06</span></div>
+    <p class="post-summary">本文说的桌面 App 是电脑上的客户端（非手机 App），由 OpenAI 官方发布，支持 macOS 和 Windows。安装后可在本地管理项目、发起任务、使用 Skills 与 Automations。</p>
+  </div>
+
+  <div class="post-body">
+    <h2>下载</h2>
+    <p>打开 <code>chatgpt.com/codex/get-started</code>，页面中央会显示对应系统的下载按钮。</p>
+
+    <h3>macOS</h3>
+    <p>点击「Download for macOS」下载 <code>.dmg</code> 安装包：</p>
+    <ol>
+      <li>打开下载好的 <code>.dmg</code> 文件。</li>
+      <li>把 Codex 图标拖进「Applications（应用程序）」文件夹。</li>
+      <li>首次启动若弹出「无法验证开发者」，打开「系统设置 → 隐私与安全性」，点击「仍要打开」即可。</li>
+    </ol>
+
+    <h3>Windows</h3>
+    <p>点击对应下载按钮，运行安装程序按提示完成安装。</p>
+    <div class="os-note">⚠️ 若微软商店打不开、白屏，或卡在「获取 / 正在安装」，可改用离线安装：从微软服务器直接解析安装包再手动安装。</div>
+    <ol>
+      <li>打开 <a href="https://store.rg-adguard.net/" target="_blank" rel="noopener">store.rg-adguard.net</a>，左侧选 <code>ProductId</code>，输入 Codex 产品 ID：<code>9PLM9XGG6VKS</code>，右侧选 <code>RP</code>，点击对勾解析。</li>
+      <li>在结果里找到文件名含 <code>OpenAI.Codex</code> 的最新安装包。普通电脑通常选 <code>x64</code> 架构，后缀可能是 <code>.msix</code> / <code>.msixbundle</code> / <code>.appxbundle</code>。</li>
+      <li>若浏览器无法直接下载，可右键复制链接粘贴到地址栏，或在 PowerShell 用 <code>curl.exe -L "安装包链接" -o Codex.msix</code> 下载。</li>
+      <li>下载完成后双击安装包；若双击无效，在安装包目录打开 PowerShell 执行：</li>
+    </ol>
+    <div class="code-block">Add-AppxPackage -Path ".\Codex.msix"</div>
+    <div class="os-note">🔒 安全提醒：离线法只是绕开微软商店客户端，安装包仍应来自微软下载服务器。若 PowerShell 提示缺少依赖，回解析结果下载对应架构的 <code>Microsoft.VCLibs</code>、<code>Microsoft.UI.Xaml</code> 等依赖包先安装。不要安装网盘、群文件或不明来源的二次打包文件。</div>
+
+    <h2>登录</h2>
+    <p>安装完成后打开 App，使用 ChatGPT / OpenAI 账号登录。</p>
+    <div class="os-note">⚠️ 套餐限制：桌面 App 的完整功能（多 agent 并行、Skills、Automations）需要 <strong>Plus 及以上套餐</strong>。免费账号登录后部分功能会受限或无法使用。若登录失败，可尝试切换代理节点（如非美国节点）。</div>
+
+    <h2>安装后验证</h2>
+    <p>登录成功后，左侧栏会出现「Projects」和「Chats」两个入口，顶部显示当前账号信息。界面正常加载即说明安装成功。</p>
+
+    <div class="tip-box">💡 下一步建议升级到 Plus 以解锁多 agent 与 Skills；或继续看 CLI 安装，走更轻量的终端路径。</div>
+
+    <div class="related">
+      <h3>下一步</h3>
+      <ul>
+        <li><a href="/start-01.html">Codex 是什么 · 入口对照</a></li>
+        <li><a href="/start-06.html">用 Codex 完成第一个任务</a></li>
+        <li><a href="/start-10.html">安装 CLI（更轻量路径）</a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand"><h4>Codex 中文文档站</h4><p>OpenAI Codex 中文教程与文档。</p></div>
+    <div class="footer-col"><h5>上手</h5><ul><li><a href="/start.html">快速上手</a></li><li><a href="/start-02.html">App 安装</a></li><li><a href="/start-10.html">CLI 安装</a></li></ul></div>
+    <div class="footer-col"><h5>实战</h5><ul><li><a href="/office.html">办公实战</a></li><li><a href="/office-01.html">整理文件夹</a></li></ul></div>
+    <div class="footer-col"><h5>文档</h5><ul><li><a href="/docs.html">文档中心</a></li><li><a href="/docs-cli.html">CLI</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><p>© 2026 Codex 中文文档站 · 内容整理自官方文档。</p><p><a href="https://github.com/openai/codex" target="_blank" rel="noopener">OpenAI Codex</a></p></div>
+</footer>
+
+<script src="nav.js" defer></script>
+</body>
+</html>

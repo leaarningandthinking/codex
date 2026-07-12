@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>用 Codex 完成第一个任务 | Codex 中文文档站</title>
+  <meta name="description" content="以桌面 App 开发一个 AI 发展历史网页为例，走完一次完整任务闭环：创建工作目录、选择项目、添加目录、描述任务、逐步迭代。" />
+  <link rel="canonical" href="https://codex.hermesai.top/start-06.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="用 Codex 完成第一个任务" />
+  <meta property="og:url" content="https://codex.hermesai.top/start-06.html" />
+  <meta name="robots" content="index, follow" />
+  <link rel="stylesheet" href="assets/site.css" />
+</head>
+<body>
+<div id="nav-mount"></div>
+
+<div class="content">
+  <nav class="breadcrumb"><a href="/index.html">首页</a><span class="sep">/</span><a href="/start.html">快速上手</a><span class="sep">/</span><span class="current">第一个任务</span></nav>
+
+  <div class="post-hero">
+    <span class="post-eyebrow">快速上手 · 第 6 步</span>
+    <h1>用 Codex 完成第一个任务</h1>
+    <div class="post-meta"><span>官方资料核对 2026-06</span></div>
+    <p class="post-summary">本章以“用 Codex 桌面 App 开发一个关于 AI 发展历史的简单网页”为例，走完一次完整的任务闭环，帮你快速上手基本用法。</p>
+  </div>
+
+  <div class="post-body">
+    <h2>第一步：创建本地工作文件夹</h2>
+    <p>在本地新建一个空文件夹作为 Codex 的工作目录，生成的所有文件都会保存在这里。</p>
+    <div class="os-note">⚠️ 文件夹路径尽量不要包含中文，避免部分工具出现兼容性问题。</div>
+
+    <h2>第二步：选择对话还是项目</h2>
+    <ul>
+      <li><strong>对话</strong>：适合一次性任务，操作简单，但多个对话之间不共享工作目录。</li>
+      <li><strong>项目</strong>：在同一工作目录下创建多个对话，每个处理不同子任务，管理更方便。</li>
+    </ul>
+    <p>不确定选哪个？<strong>优先选择项目</strong>——后续扩展更灵活，工作目录只需配置一次。</p>
+
+    <h2>第三步：添加工作目录</h2>
+    <p>选择项目后，点击「使用现有文件夹」，选中刚才创建的文件夹。对话框左下角会显示当前工作目录路径，确认正确即可。</p>
+
+    <h2>第四步：输入任务描述，开始执行</h2>
+    <p>在对话框中输入需求，点击发送，Codex 开始执行。完成后会在对话中展示结果，并把生成的文件写入工作目录。若是网页文件，可直接点击「打开」在 App 内置浏览器预览。</p>
+    <div class="code-block">帮我做一个关于 AI 发展历史的单页网页，包含时间线和关键里程碑，风格简洁现代。</div>
+
+    <h2>第五步：逐步迭代</h2>
+    <p>对结果不满意时，直接在当前对话中继续描述修改需求，Codex 会在已有基础上调整。随着轮次增加，上下文窗口逐渐填满，可点击右下角小圆圈查看上下文使用情况。</p>
+    <div class="tip-box">💡 什么是上下文窗口？每次对话都有容量上限，每轮问答占用一定空间。接近满载时，建议在项目中新建对话继续——新对话仍共享同一工作目录，无需重新配置。这也正是推荐「项目」模式的原因。</div>
+
+    <h2>小结：一次任务的闭环</h2>
+    <ol>
+      <li>建一个空工作目录（路径无中文）。</li>
+      <li>新建「项目」并添加该目录。</li>
+      <li>描述清楚目标，让 Codex 执行。</li>
+      <li>在对话中迭代修改，必要时开新对话续接。</li>
+      <li>用内置预览检查网页 / 文件结果。</li>
+    </ol>
+
+    <div class="related">
+      <h3>下一步</h3>
+      <ul>
+        <li><a href="/start-07.html">任务设计：把目标 / 范围 / 验证写清楚</a></li>
+        <li><a href="/office.html">办公实战：用“问补做”把活聊清楚</a></li>
+        <li><a href="/start-10.html">安装 CLI（终端里做任务）</a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand"><h4>Codex 中文文档站</h4><p>OpenAI Codex 中文教程与文档。</p></div>
+    <div class="footer-col"><h5>上手</h5><ul><li><a href="/start.html">快速上手</a></li><li><a href="/start-02.html">App 安装</a></li><li><a href="/start-06.html">第一个任务</a></li></ul></div>
+    <div class="footer-col"><h5>实战</h5><ul><li><a href="/office.html">办公实战</a></li><li><a href="/office-06.html">批量处理图片</a></li></ul></div>
+    <div class="footer-col"><h5>文档</h5><ul><li><a href="/docs.html">文档中心</a></li><li><a href="/docs-cli.html">CLI</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><p>© 2026 Codex 中文文档站 · 内容整理自官方文档。</p><p><a href="https://github.com/openai/codex" target="_blank" rel="noopener">OpenAI Codex</a></p></div>
+</footer>
+
+<script src="nav.js" defer></script>
+</body>
+</html>

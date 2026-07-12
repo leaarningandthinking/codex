@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>定价说明 | Codex 中文文档站</title>
+  <meta name="description" content="Codex 定价：ChatGPT Work 与 Codex 包含在 Free / Go / Plus / Pro / Business / Enterprise 套餐中，含本地消息额度、云端任务与 credits 说明、功能可用性差异。" />
+  <link rel="canonical" href="https://codex.hermesai.top/docs-pricing.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Codex 定价说明" />
+  <meta property="og:url" content="https://codex.hermesai.top/docs-pricing.html" />
+  <meta name="robots" content="index, follow" />
+  <link rel="stylesheet" href="assets/site.css" />
+</head>
+<body>
+<div id="nav-mount"></div>
+
+<div class="content">
+  <nav class="breadcrumb"><a href="/index.html">首页</a><span class="sep">/</span><a href="/docs.html">文档中心</a><span class="sep">/</span><span class="current">定价</span></nav>
+
+  <div class="post-hero">
+    <span class="post-eyebrow">📖 文档 · 探索</span>
+    <h1>Codex 定价</h1>
+    <div class="post-meta"><span>功能可用性与额度取决于计划、地区与工作区设置</span></div>
+    <p class="post-summary">ChatGPT Work 与 Codex 已包含在你的 ChatGPT Free、Go、Plus、Pro、Business、Edu 或 Enterprise 套餐中。两者共享使用量。</p>
+  </div>
+
+  <div class="post-body">
+    <h2>定价选项</h2>
+    <div class="tbl-wrap">
+      <table class="doc-table">
+        <thead><tr><th>套餐</th><th>价格</th><th>Codex 能力要点</th></tr></thead>
+        <tbody>
+          <tr><td>Free</td><td>$0 / 月</td><td>简短编码任务体验，额度与功能随账号/地区/推出阶段变化</td></tr>
+          <tr><td>Go</td><td>$8 / 月</td><td>轻量编码任务</td></tr>
+          <tr><td>Plus</td><td>$20 / 月</td><td>Web / CLI / IDE / iOS 中使用 Codex；GPT-5.6 系列（Sol / Terra / Luna）；可用 ChatGPT credits 扩展</td></tr>
+          <tr><td>Pro</td><td>$100 / 月起</td><td>可用 GPT-5.3-Codex-Spark（研究预览）；用量可达 Plus 的 5 倍或 20 倍</td></tr>
+          <tr><td>Business</td><td>$20–25 / 用户 / 月</td><td>安全专用工作区，SAML SSO、MFA 等基础管理控制</td></tr>
+          <tr><td>Enterprise / Edu</td><td>联系销售</td><td>SCIM、EKM、RBAC、审计日志等企业级安全</td></tr>
+          <tr><td>API key</td><td>按 token 计费</td><td>CLI / SDK / IDE 中使用；不含 GitHub 评审、Slack 等云端功能</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>使用限制 / 额度</h2>
+    <ul>
+      <li>能发多少条 Codex 消息，取决于模型、任务规模复杂度，以及任务在本地还是云端运行。</li>
+      <li>本地消息与云端任务共享一个<strong>五小时窗口</strong>，可能还有额外每周限制。</li>
+      <li>进行中的会话轮次若达到限制，在公平使用限制内智能体仍可完成该轮工作。</li>
+      <li>Plus / Pro 用户达到限制后可购买额外 credits，无需升级计划。</li>
+    </ul>
+
+    <h2>本地消息额度估算（每 5 小时窗口）</h2>
+    <div class="tbl-wrap">
+      <table class="doc-table">
+        <thead><tr><th>模型</th><th>Plus / Business</th><th>Pro 5x</th><th>Pro 20x</th><th>API key</th></tr></thead>
+        <tbody>
+          <tr><td>GPT-5.6 Sol</td><td>15–90</td><td>75–450</td><td>300–1800</td><td>按用量</td></tr>
+          <tr><td>GPT-5.6 Terra</td><td>20–110</td><td>100–550</td><td>400–2200</td><td>按用量</td></tr>
+          <tr><td>GPT-5.6 Luna</td><td>50–280</td><td>250–1400</td><td>1000–5600</td><td>按用量</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Credits 费率（示例）</h2>
+    <div class="tbl-wrap">
+      <table class="doc-table">
+        <thead><tr><th>模型</th><th>输入 token</th><th>缓存输入</th><th>输出 token</th></tr></thead>
+        <tbody>
+          <tr><td>GPT-5.6 Sol</td><td>125</td><td>12.5</td><td>750</td></tr>
+          <tr><td>GPT-5.6 Terra</td><td>62.5</td><td>6.25</td><td>375</td></tr>
+          <tr><td>GPT-5.6 Luna</td><td>25</td><td>2.5</td><td>150</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>功能可用性差异（节选）</h2>
+    <div class="tbl-wrap">
+      <table class="doc-table">
+        <thead><tr><th>功能</th><th>Plus</th><th>Pro</th><th>Business</th><th>Enterprise/Edu</th><th>API key</th></tr></thead>
+        <tbody>
+          <tr><td>Codex 云端</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>❌</td></tr>
+          <tr><td>Web 中的 Work</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>❌</td></tr>
+          <tr><td>桌面 App（本地任务）</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td></tr>
+          <tr><td>CLI / IDE 扩展</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td></tr>
+          <tr><td>Codex-Spark 研究预览</td><td>❌</td><td>✅</td><td>❌</td><td>❌</td><td>❌</td></tr>
+          <tr><td>GitHub 代码评审 / Slack</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>❌</td></tr>
+          <tr><td>SAML SSO / MFA</td><td>❌</td><td>❌</td><td>✅</td><td>✅</td><td>❌</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="tip-box">💡 功能可能受计划、地区、账号、工作区策略和推出阶段影响。请以账号中显示的状态与具体功能文档为准。</div>
+
+    <div class="related">
+      <h3>相关</h3>
+      <ul>
+        <li><a href="/docs-models.html">模型与推理强度</a></li>
+        <li><a href="/docs.html">文档中心</a></li>
+        <li><a href="/start-02.html">桌面 App 与套餐限制</a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand"><h4>Codex 中文文档站</h4><p>OpenAI Codex 中文教程与文档。</p></div>
+    <div class="footer-col"><h5>文档</h5><ul><li><a href="/docs.html">文档中心</a></li><li><a href="/docs-pricing.html">定价</a></li><li><a href="/docs-models.html">模型</a></li></ul></div>
+    <div class="footer-col"><h5>上手</h5><ul><li><a href="/start.html">快速上手</a></li><li><a href="/start-02.html">App 安装</a></li></ul></div>
+    <div class="footer-col"><h5>实战</h5><ul><li><a href="/office.html">办公实战</a></li><li><a href="/office-04.html">做 PPT</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><p>© 2026 Codex 中文文档站 · 内容整理自官方文档。</p><p><a href="https://github.com/openai/codex" target="_blank" rel="noopener">OpenAI Codex</a></p></div>
+</footer>
+
+<script src="nav.js" defer></script>
+</body>
+</html>

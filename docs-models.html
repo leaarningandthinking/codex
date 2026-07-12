@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>模型 | Codex 中文文档站</title>
+  <meta name="description" content="Codex 模型：GPT-5.6 Sol / Terra / Luna 与 gpt-5.5 的能力对比，推理强度（Light/Medium/High/Max/Ultra）选择，以及 config.toml 配置默认模型。" />
+  <link rel="canonical" href="https://codex.hermesai.top/docs-models.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Codex 模型" />
+  <meta property="og:url" content="https://codex.hermesai.top/docs-models.html" />
+  <meta name="robots" content="index, follow" />
+  <link rel="stylesheet" href="assets/site.css" />
+</head>
+<body>
+<div id="nav-mount"></div>
+
+<div class="content">
+  <nav class="breadcrumb"><a href="/index.html">首页</a><span class="sep">/</span><a href="/docs.html">文档中心</a><span class="sep">/</span><span class="current">模型</span></nav>
+
+  <div class="post-hero">
+    <span class="post-eyebrow">📖 文档 · 探索</span>
+    <h1>Codex 模型</h1>
+    <div class="post-meta"><span>按能力、速度、成本与推理需求选择</span></div>
+    <p class="post-summary">更高的推理强度可能提升复杂任务的结果，但会花费更长时间并消耗更多 token。建议先用默认强度，需要更深入规划或分析时再提高。</p>
+  </div>
+
+  <div class="post-body">
+    <h2>推荐模型</h2>
+    <div class="tbl-wrap">
+      <table class="doc-table">
+        <thead><tr><th>模型</th><th>定位</th><th>不支持</th></tr></thead>
+        <tbody>
+          <tr><td><strong>gpt-5.6-sol</strong></td><td>旗舰，复杂编码 / Computer Use / 研究 / 网安最强</td><td>Codex 云端</td></tr>
+          <tr><td><strong>gpt-5.6-terra</strong></td><td>均衡日常，低成本媲美 GPT-5.5</td><td>Codex 云端</td></tr>
+          <tr><td><strong>gpt-5.6-luna</strong></td><td>快速经济，适合边界清晰、可重复工作</td><td>Codex 云端</td></tr>
+          <tr><td><strong>gpt-5.5</strong></td><td>上一代前沿，复杂编码 / 知识工作 / 研究</td><td>—</td></tr>
+          <tr><td><strong>gpt-5.3-codex-spark</strong></td><td>仅文本研究预览，近实时编码迭代（Pro）</td><td>Web / 云端 / Credits / API</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>默认 <strong>Power</strong> 设置使用 <code>gpt-5.6-sol</code> + 中等推理强度；需要更深入推理转向 <strong>Powerful</strong>；想更快更省转向 <strong>Efficient</strong>；选 <code>gpt-5.6-luna</code> 或指定模型/强度请打开 <strong>Advanced</strong>。</p>
+
+    <h2>如何选择 Sol / Terra / Luna</h2>
+    <ul>
+      <li><strong>Sol</strong>：复杂、开放式工作。模糊、困难或高价值任务，需要分析、判断或打磨。</li>
+      <li><strong>Terra</strong>：务实通用。过去交给 GPT-5.5 的日常工作，可优先从 Terra 开始。</li>
+      <li><strong>Luna</strong>：清晰、可重复。提取、分类、转换、结构化摘要等高吞吐任务。</li>
+    </ul>
+    <p>不确定？先选 <strong>Sol</strong>。</p>
+
+    <h2>选择推理强度</h2>
+    <p>优先用能产出所需结果的最低推理强度；只有需要时再提高。</p>
+    <div class="tbl-wrap">
+      <table class="doc-table">
+        <thead><tr><th>强度</th><th>适用</th></tr></thead>
+        <tbody>
+          <tr><td>Light / Low</td><td>快速且范围明确的任务</td></tr>
+          <tr><td>Medium</td><td>速度与深度平衡，需一定规划</td></tr>
+          <tr><td>High / Extra High</td><td>多步骤、多来源、多权衡的困难任务</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul>
+      <li><strong>Max</strong>：给所选模型更多时间深入推理，适合最困难且深度优先的问题。</li>
+      <li><strong>Ultra</strong>：用子智能体并行处理可拆分的复杂任务；大多数任务并不需要。</li>
+    </ul>
+
+    <h2>配置默认本地模型</h2>
+    <p>桌面 App、CLI 与 IDE 扩展共用同一个 <code>config.toml</code>。指定模型：</p>
+    <div class="code-block">model = "gpt-5.6"</div>
+    <p>未指定时使用推荐模型。云端任务目前无法更改默认模型。</p>
+
+    <div class="os-note">⚠️ 已弃用：通过 ChatGPT 登录时，<code>gpt-5.2</code> 与 <code>gpt-5.3-codex</code> 已弃用，请更新到最新模型。某些对登录方式弃用的模型仍可通过 API key 使用。</div>
+
+    <div class="related">
+      <h3>相关</h3>
+      <ul>
+        <li><a href="/docs-pricing.html">定价与额度</a></li>
+        <li><a href="/docs-cli.html">Codex CLI</a></li>
+        <li><a href="/start-10.html">安装 CLI</a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand"><h4>Codex 中文文档站</h4><p>OpenAI Codex 中文教程与文档。</p></div>
+    <div class="footer-col"><h5>文档</h5><ul><li><a href="/docs.html">文档中心</a></li><li><a href="/docs-models.html">模型</a></li><li><a href="/docs-pricing.html">定价</a></li></ul></div>
+    <div class="footer-col"><h5>上手</h5><ul><li><a href="/start.html">快速上手</a></li><li><a href="/start-10.html">CLI 安装</a></li></ul></div>
+    <div class="footer-col"><h5>实战</h5><ul><li><a href="/office.html">办公实战</a></li><li><a href="/office-05.html">造工具</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><p>© 2026 Codex 中文文档站 · 内容整理自官方文档。</p><p><a href="https://github.com/openai/codex" target="_blank" rel="noopener">OpenAI Codex</a></p></div>
+</footer>
+
+<script src="nav.js" defer></script>
+</body>
+</html>

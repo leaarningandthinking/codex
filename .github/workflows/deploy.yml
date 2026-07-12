@@ -1,0 +1,59 @@
+name: Deploy Codex Site to Alibaba Cloud
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: SSH Deploy
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: 47.253.230.255
+          username: root
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          script: |
+            set -e
+            REPO_URL="git@github.com:leaarningandthinking/codex.git"
+            # 仓库目录或 .git 不存在 → 直接重 clone（防止 cd 失败导致 set -e 退出）
+            if [ ! -d /tmp/codex_repo/.git ]; then
+              echo "⚠️  /tmp/codex_repo 不存在或非 git 仓库，执行 clone"
+              rm -rf /tmp/codex_repo
+              git clone "$REPO_URL" /tmp/codex_repo
+            fi
+            cd /tmp/codex_repo
+            # 先清理上次半截 pack
+            find .git/objects/pack -name 'tmp_pack_*' -delete 2>/dev/null || true
+            # 尝试 fetch + reset；任一步失败（仓库损坏/对象丢失）就 nuke 重 clone
+            if ! { git fetch --prune origin main && git reset --hard origin/main; }; then
+              echo "⚠️  仓库已损坏，执行重新 clone"
+              cd /tmp
+              rm -rf codex_repo
+              git clone "$REPO_URL" codex_repo
+              cd codex_repo
+              git reset --hard origin/main
+            fi
+            git clean -fd
+
+            # 目标目录
+            mkdir -p /var/www/codex
+
+            # 站点页面与资源（deploy.yml 直接 cp 仓库根目录文件）
+            cp index.html /var/www/codex/
+            cp start.html /var/www/codex/
+            cp office.html /var/www/codex/
+            cp docs.html /var/www/codex/
+            cp start-*.html /var/www/codex/
+            cp office-*.html /var/www/codex/
+            cp docs-*.html /var/www/codex/
+            cp nav.js /var/www/codex/
+            cp robots.txt /var/www/codex/
+            cp sitemap.xml /var/www/codex/
+            cp favicon.svg /var/www/codex/ 2>/dev/null || true
+            rm -rf /var/www/codex/assets
+            cp -r assets /var/www/codex/
+
+            echo "✅ Codex 站点已部署到 /var/www/codex"

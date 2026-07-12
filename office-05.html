@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>从零造工具：CSV / Markdown 本地转换器 | Codex 中文文档站</title>
+  <meta name="description" content="用 Codex 把反复格式转换的麻烦做成一个浏览器里就能用的小工具：说清输入输出格式与转换规则，最后拿到可本地运行的 HTML/JS 转换器。" />
+  <link rel="canonical" href="https://codex.hermesai.top/office-05.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="从零造工具：CSV / Markdown 转换器" />
+  <meta property="og:url" content="https://codex.hermesai.top/office-05.html" />
+  <meta name="robots" content="index, follow" />
+  <link rel="stylesheet" href="assets/site.css" />
+</head>
+<body>
+<div id="nav-mount"></div>
+
+<div class="content">
+  <nav class="breadcrumb"><a href="/index.html">首页</a><span class="sep">/</span><a href="/office.html">办公实战</a><span class="sep">/</span><span class="current">05 造本地转换器</span></nav>
+
+  <div class="post-hero">
+    <span class="post-eyebrow">💼 办公实战 · 05</span>
+    <h1>从零造工具：CSV / Markdown 本地转换器</h1>
+    <div class="post-meta"><span>场景：反复做同样的格式转换，又不想每次都求人</span></div>
+    <p class="post-summary">把反复格式转换的麻烦说清楚，做出一个浏览器里就能用的小工具。重点是把“输入输出格式、转换规则、能不能离线用”补明白。</p>
+  </div>
+
+  <div class="post-body">
+    <h2>问 · 先说这个麻烦有多反复</h2>
+    <div class="code-block"><span class="c-comment">你：</span>
+我每周都要把导出的 CSV 转成带表格的 Markdown 发到文档里，手动改很烦，能不能做个小工具？</div>
+
+    <h2>补 · 把格式和规则说清</h2>
+    <div class="code-block"><span class="c-comment">你：</span>
+做一个纯前端的 HTML 页面，左边贴 CSV、右边出 Markdown 表格，支持表头加粗、空单元格显示“-”。全部在浏览器本地跑，不传服务器，导出一个单文件 html 我就能用。</div>
+    <p>补的是：输入/输出格式、具体转换规则、以及“纯本地、单文件、可离线”的底线——这决定了它能不能放心用在公司电脑上。</p>
+
+    <h2>做 · 拿到一个能用的小工具</h2>
+    <p>Codex 产出一个单文件 <code>csv2md.html</code>，双击即可在浏览器打开：左侧输入 CSV，右侧实时出 Markdown，可一键复制。没有后端、不上传数据。</p>
+    <div class="code-block">csv2md.html   # 双击即用，纯前端，离线可跑</div>
+
+    <div class="tip-box">💡 “造工具”的本质是把一次性活变成可复用资产。把“必须本地、单文件”说进需求，Codex 会优先选零依赖实现，你拿到的东西才好分发。</div>
+
+    <div class="related">
+      <h3>同系列</h3>
+      <ul>
+        <li><a href="/office-03.html">03 数据清洗：乱报名表变统计</a></li>
+        <li><a href="/docs-skills.html">把工具沉淀成 skill</a></li>
+        <li><a href="/office.html">返回办公实战总览</a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand"><h4>Codex 中文文档站</h4><p>OpenAI Codex 中文教程与文档。</p></div>
+    <div class="footer-col"><h5>实战</h5><ul><li><a href="/office.html">总览</a></li><li><a href="/office-05.html">造工具</a></li><li><a href="/office-03.html">数据清洗</a></li></ul></div>
+    <div class="footer-col"><h5>上手</h5><ul><li><a href="/start.html">快速上手</a></li><li><a href="/start-10.html">CLI 安装</a></li></ul></div>
+    <div class="footer-col"><h5>文档</h5><ul><li><a href="/docs.html">文档中心</a></li><li><a href="/docs-skills.html">技能</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><p>© 2026 Codex 中文文档站 · 整理自 Codex-叉叉 办公实战课。</p><p><a href="https://github.com/openai/codex" target="_blank" rel="noopener">OpenAI Codex</a></p></div>
+</footer>
+
+<script src="nav.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>快速上手 | Codex 中文文档站</title>
+  <meta name="description" content="Codex 快速上手 9 步：从 Codex 是什么、桌面 App 安装、订阅套餐、连接 API，到完成第一个任务、任务设计与执行闭环，外加开发者 CLI / IDE / Cloud 路径。" />
+  <link rel="canonical" href="https://codex.hermesai.top/start.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Codex 快速上手 9 步" />
+  <meta property="og:description" content="从安装到第一个任务，外加开发者 CLI / IDE / Cloud 路径。" />
+  <meta property="og:url" content="https://codex.hermesai.top/start.html" />
+  <meta name="robots" content="index, follow" />
+  <link rel="stylesheet" href="assets/site.css" />
+</head>
+<body>
+<div id="nav-mount"></div>
+
+<div class="content">
+  <nav class="breadcrumb"><a href="/index.html">首页</a><span class="sep">/</span><span class="current">快速上手</span></nav>
+
+  <div class="post-hero">
+    <span class="post-eyebrow">🚀 新手入门</span>
+    <h1>快速上手：9 步走进 Codex</h1>
+    <div class="post-meta"><span>面向第一次学习 Codex 的读者</span><span>·</span><span>官方资料核对 2026-06</span></div>
+    <p class="post-summary">本教程涵盖从安装 App 到运行第一个任务的完整流程。如果你知道怎么跟 AI 对话，就已经准备好开始使用 Codex 了。开发者还可走 CLI / IDE / Cloud 进阶路径。</p>
+  </div>
+
+  <div class="post-body">
+    <h2>快速上手 9 步</h2>
+    <p>这组教程面向第一次学习 Codex 的读者，循序渐进地带你开始使用。学完你能做到：安装并打开桌面 App、把本地文件夹交给 Codex、写出目标/范围/验证都清楚的任务说明、检查改动并决定继续或停止。</p>
+
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div class="step-body"><h3><a href="/start-01.html">Codex 是什么</a></h3><p>了解 Codex 的多产品形态：桌面 App、CLI、Web 云端、IDE，以及各自适合的典型任务。</p></div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-body"><h3><a href="/start-02.html">Codex 桌面 App 下载与安装</a></h3><p>在 macOS / Windows 上安装官方客户端，登录 ChatGPT 账号。</p></div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-body"><h3>订阅 ChatGPT Plus / Pro</h3><p>完整功能（多 agent、Skills、Automations）需要 Plus 及以上套餐。</p></div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-body"><h3>连接第三方 API</h3><p>配置可选第三方模型或 API key，扩展可用模型与能力。</p></div></div>
+      <div class="step"><div class="step-num">5</div><div class="step-body"><h3>了解 Codex 基本组成</h3><p>熟悉 App 的 Projects、Chats、权限与任务执行入口。</p></div></div>
+      <div class="step"><div class="step-num">6</div><div class="step-body"><h3><a href="/start-06.html">用 Codex 完成第一个任务</a></h3><p>以“开发一个 AI 发展历史网页”为例，走完一次完整任务闭环。</p></div></div>
+      <div class="step"><div class="step-num">7</div><div class="step-body"><h3>任务设计</h3><p>把目标、范围、验证方式写清楚，让 Codex 知道什么时候算做好。</p></div></div>
+      <div class="step"><div class="step-num">8</div><div class="step-body"><h3>任务执行与验证闭环</h3><p>检查 Codex 的改动，知道何时继续追问、何时停止。</p></div></div>
+      <div class="step"><div class="step-num">9</div><div class="step-body"><h3>用手机远程操控 Codex</h3><p>移动端查看进度、补充指令，把任务交给云端后台跑。</p></div></div>
+    </div>
+
+    <h2>给开发者：CLI / IDE / Cloud</h2>
+    <p>很多时候 Codex App 就能满足需求。但如果你具备开发基础，可以尝试 CLI、IDE 或 Cloud 更深入地使用 Codex：</p>
+    <div class="tbl-wrap" style="margin:18px 0">
+      <table class="doc-table">
+        <thead><tr><th>路径</th><th>适合场景</th><th>入口</th></tr></thead>
+        <tbody>
+          <tr><td>CLI</td><td>终端迷、Vim / tmux 用户，本地快速迭代修 bug、补测试、跑命令</td><td><a href="/start-10.html">安装 CLI</a></td></tr>
+          <tr><td>IDE</td><td>在编辑器上下文里做局部修改、解释、代码审查</td><td>VS Code 扩展</td></tr>
+          <tr><td>Cloud</td><td>长任务、并行任务、生成 PR、后台分析</td><td>Codex Cloud</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="steps">
+      <div class="step"><div class="step-num">10</div><div class="step-body"><h3><a href="/start-10.html">安装 CLI</a></h3><p><code>npm install -g @openai/codex</code>，在本地仓库中登录。</p></div></div>
+      <div class="step"><div class="step-num">11</div><div class="step-body"><h3>运行 CLI</h3><p>进入项目目录运行 <code>codex</code>，先做一次只读仓库分析。</p></div></div>
+      <div class="step"><div class="step-num">12</div><div class="step-body"><h3>CLI 选项与命令</h3><p><code>/init</code> <code>/review</code> <code>/permissions</code> 等，配合 <code>config.toml</code> 调配置。</p></div></div>
+      <div class="step"><div class="step-num">13</div><div class="step-body"><h3>在 VS Code 中使用 Codex</h3><p>用编辑器已打开的代码与上下文直接对话。</p></div></div>
+      <div class="step"><div class="step-num">14</div><div class="step-body"><h3>使用 Codex Cloud</h3><p>在并行云环境运行编码任务，结果带回本地。</p></div></div>
+    </div>
+
+    <div class="tip-box">💡 建议学习顺序：先以 CLI 建立最小闭环 → 用桌面 App 体验多任务与技能沉淀 → 再进 Cloud / Web 学长任务与团队协作。</div>
+
+    <h2>学完你能做到什么</h2>
+    <ul>
+      <li>知道 Codex 的主要入口和适合场景。</li>
+      <li>能安装并打开桌面 App。</li>
+      <li>能把一个本地文件夹交给 Codex 处理。</li>
+      <li>能写出目标、范围、验证方式都清楚的任务说明。</li>
+      <li>能检查 Codex 的改动，知道什么时候继续追问或停止。</li>
+      <li>能用 CLI、VS Code 和 Cloud 进入更真实的项目任务。</li>
+    </ul>
+
+    <div class="related">
+      <h3>相关阅读</h3>
+      <ul>
+        <li><a href="/start-01.html">Codex 是什么 · 入口对照表</a></li>
+        <li><a href="/start-02.html">桌面 App 下载与安装（含 Windows 离线装法）</a></li>
+        <li><a href="/docs-cli.html">Codex CLI 使用指南</a></li>
+        <li><a href="/office.html">办公实战：用“问补做”把活聊清楚</a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand"><h4>Codex 中文文档站</h4><p>OpenAI Codex 中文教程与文档。</p></div>
+    <div class="footer-col"><h5>上手</h5><ul><li><a href="/start.html">快速上手 9 步</a></li><li><a href="/start-01.html">是什么</a></li><li><a href="/start-02.html">App 安装</a></li><li><a href="/start-10.html">CLI 安装</a></li></ul></div>
+    <div class="footer-col"><h5>实战</h5><ul><li><a href="/office.html">办公实战</a></li><li><a href="/office-01.html">整理文件夹</a></li><li><a href="/office-04.html">做 PPT</a></li></ul></div>
+    <div class="footer-col"><h5>文档</h5><ul><li><a href="/docs.html">文档中心</a></li><li><a href="/docs-cli.html">CLI</a></li><li><a href="/docs-pricing.html">定价</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><p>© 2026 Codex 中文文档站 · 内容整理自官方文档。</p><p><a href="https://github.com/openai/codex" target="_blank" rel="noopener">OpenAI Codex</a></p></div>
+</footer>
+
+<script src="nav.js" defer></script>
+</body>
+</html>

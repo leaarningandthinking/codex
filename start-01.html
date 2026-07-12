@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Codex 是什么 | Codex 中文文档站</title>
+  <meta name="description" content="Codex 是一个具备多个产品形态的 Agent，涵盖桌面 App、CLI、Web 云端、IDE。本文给出入口对照表与选择建议，帮助你找到最适合的入口。" />
+  <link rel="canonical" href="https://codex.hermesai.top/start-01.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Codex 是什么" />
+  <meta property="og:url" content="https://codex.hermesai.top/start-01.html" />
+  <meta name="robots" content="index, follow" />
+  <link rel="stylesheet" href="assets/site.css" />
+</head>
+<body>
+<div id="nav-mount"></div>
+
+<div class="content">
+  <nav class="breadcrumb"><a href="/index.html">首页</a><span class="sep">/</span><a href="/start.html">快速上手</a><span class="sep">/</span><span class="current">Codex 是什么</span></nav>
+
+  <div class="post-hero">
+    <span class="post-eyebrow">快速上手 · 第 1 步</span>
+    <h1>Codex 是什么</h1>
+    <div class="post-meta"><span>官方资料核对 2026-05</span></div>
+    <p class="post-summary">Codex 是一个具备多个产品形态的 Agent，涵盖桌面端 App、CLI、Web 云端、IDE。选择一个入口，把任务聊清楚，结果就出来了。</p>
+  </div>
+
+  <div class="post-body">
+    <h2>入口对照表</h2>
+    <div class="tbl-wrap">
+      <table class="doc-table">
+        <thead><tr><th>入口</th><th>更适合</th><th>典型任务</th><th>学习优先级</th></tr></thead>
+        <tbody>
+          <tr><td><a href="/start-10.html">CLI</a></td><td>本地快速迭代</td><td>修 bug、补测试、跑命令、解释仓库</td><td>新手优先</td></tr>
+          <tr><td><a href="/start-02.html">桌面 App</a></td><td>本地多任务工作台</td><td>多 agent、Skills、Automations、插件协作</td><td>进阶优先</td></tr>
+          <tr><td><a href="/docs.html">Cloud / Web</a></td><td>较长与并行任务</td><td>仓库任务、PR、后台分析</td><td>团队优先</td></tr>
+          <tr><td>IDE</td><td>编辑器上下文</td><td>局部修改、解释、代码审查</td><td>日常高频</td></tr>
+          <tr><td>ChatGPT 中的 Codex</td><td>仓库级任务分派</td><td>连接 GitHub、理解仓库、协作推进</td><td>按账号能力选择</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>如何选择入口</h2>
+    <ul>
+      <li>任务需要频繁看命令输出：选 <strong>CLI</strong>。</li>
+      <li>任务需要多个 agent 并行、Skills 或 Automations：选 <strong>桌面 App</strong>。</li>
+      <li>任务时间较长、希望后台跑、可能生成 PR：选 <strong>Cloud / Web</strong>。</li>
+      <li>你正在编辑具体文件：选 <strong>IDE</strong>。</li>
+      <li>想从对话里分派仓库级任务：选 <strong>ChatGPT 中的 Codex</strong>。</li>
+    </ul>
+
+    <h2>第一次学习建议</h2>
+    <ol>
+      <li>从 CLI 建立最小闭环。</li>
+      <li>用桌面 App 体验本地多任务和技能沉淀。</li>
+      <li>再进入 Cloud / Web，学习长任务、PR 与团队协作。</li>
+      <li>阅读 CLI 选项与 <code>config.toml</code>，补上配置基本功。</li>
+      <li>把高频模板沉淀到 <code>AGENTS.md</code>、案例库和团队规范。</li>
+    </ol>
+
+    <h2>入口和配置的关系</h2>
+    <div class="tbl-wrap">
+      <table class="doc-table">
+        <thead><tr><th>配置主题</th><th>主要影响入口</th></tr></thead>
+        <tbody>
+          <tr><td><code>AGENTS.md</code></td><td>CLI / 桌面 App / Cloud</td></tr>
+          <tr><td>CLI 选项</td><td>CLI</td></tr>
+          <tr><td><code>config.toml</code></td><td>CLI</td></tr>
+          <tr><td>Skills</td><td>App / CLI</td></tr>
+          <tr><td>Worktrees</td><td>桌面 App</td></tr>
+          <tr><td>Environments</td><td>Cloud / App</td></tr>
+          <tr><td>Sandbox 与 Approvals</td><td>全部入口</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="tip-box">💡 不确定选哪个？先选 CLI 跑通一个只读任务，最快建立“它真的能读我的仓库”的信心。</div>
+
+    <div class="related">
+      <h3>下一步</h3>
+      <ul>
+        <li><a href="/start-02.html">Codex 桌面 App 下载与安装</a></li>
+        <li><a href="/start-10.html">安装 CLI</a></li>
+        <li><a href="/docs-cli.html">Codex CLI 使用指南</a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand"><h4>Codex 中文文档站</h4><p>OpenAI Codex 中文教程与文档。</p></div>
+    <div class="footer-col"><h5>上手</h5><ul><li><a href="/start.html">快速上手</a></li><li><a href="/start-01.html">是什么</a></li><li><a href="/start-02.html">App 安装</a></li></ul></div>
+    <div class="footer-col"><h5>实战</h5><ul><li><a href="/office.html">办公实战</a></li><li><a href="/office-01.html">整理文件夹</a></li></ul></div>
+    <div class="footer-col"><h5>文档</h5><ul><li><a href="/docs.html">文档中心</a></li><li><a href="/docs-cli.html">CLI</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><p>© 2026 Codex 中文文档站 · 内容整理自官方文档。</p><p><a href="https://github.com/openai/codex" target="_blank" rel="noopener">OpenAI Codex</a></p></div>
+</footer>
+
+<script src="nav.js" defer></script>
+</body>
+</html>

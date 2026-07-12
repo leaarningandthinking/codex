@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>任务设计 | Codex 中文文档站</title>
+  <meta name="description" content="Codex 任务设计：把目标、范围、验证方式写清楚，让 Codex 知道什么时候算做好。涵盖目标陈述、范围边界、验证命令与迭代清单。" />
+  <link rel="canonical" href="https://codex.hermesai.top/start-07.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Codex 任务设计" />
+  <meta property="og:url" content="https://codex.hermesai.top/start-07.html" />
+  <meta name="robots" content="index, follow" />
+  <link rel="stylesheet" href="assets/site.css" />
+</head>
+<body>
+<div id="nav-mount"></div>
+
+<div class="content">
+  <nav class="breadcrumb"><a href="/index.html">首页</a><span class="sep">/</span><a href="/start.html">快速上手</a><span class="sep">/</span><span class="current">任务设计</span></nav>
+
+  <div class="post-hero">
+    <span class="post-eyebrow">快速上手 · 第 7 步</span>
+    <h1>任务设计</h1>
+    <div class="post-meta"><span>让 Codex 知道什么时候算做好</span></div>
+    <p class="post-summary">好的任务说明 = 目标 + 范围 + 验证方式。把这三件写清楚，Codex 的输出会稳定得多，也更容易检查与迭代。</p>
+  </div>
+
+  <div class="post-body">
+    <h2>一、写清目标</h2>
+    <p>用一句话说清“要达成什么”，而不是“要做什么动作”。</p>
+    <ul>
+      <li>✅ “给这个仓库加一个能跑通的单元测试，覆盖订单结算的分支逻辑。”</li>
+      <li>❌ “写点测试。”</li>
+    </ul>
+
+    <h2>二、划清范围与边界</h2>
+    <p>明确<strong>做什么、不做什么</strong>，减少 Codex 自作主张：</p>
+    <ul>
+      <li>涉及哪些文件 / 模块？</li>
+      <li>是否允许修改依赖、改动公共接口？</li>
+      <li>风格 / 框架 / 语言版本有无约束？</li>
+    </ul>
+
+    <h2>三、给出验证方式</h2>
+    <p>告诉 Codex“怎么证明做对了”，最好是可以运行的命令：</p>
+    <div class="code-block">完成后请运行 npm test 与 npm run lint，确保全部通过；
+并说明你改了哪些文件、为什么这样改。</div>
+
+    <h2>一个可用的任务模板</h2>
+    <div class="code-block">目标：&lt;一句话说清要达成什么&gt;
+范围：&lt;涉及哪些文件/模块，明确不做什么&gt;
+约束：&lt;技术栈/风格/版本限制&gt;
+验证：&lt;可运行的命令或人工检查清单&gt;
+交付：&lt;期望的输出物与位置&gt;</div>
+
+    <div class="tip-box">💡 验证方式越具体，Codex 越能自我纠偏。给它“跑通测试才算完成”的硬标准，比“尽量做好”强得多。</div>
+
+    <div class="related">
+      <h3>下一步</h3>
+      <ul>
+        <li><a href="/start-06.html">用 Codex 完成第一个任务</a></li>
+        <li><a href="/docs.html#permission">权限与验证闭环</a></li>
+        <li><a href="/docs.html#prompting">提示词：写出清楚的任务说明</a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand"><h4>Codex 中文文档站</h4><p>OpenAI Codex 中文教程与文档。</p></div>
+    <div class="footer-col"><h5>上手</h5><ul><li><a href="/start.html">快速上手</a></li><li><a href="/start-06.html">第一个任务</a></li><li><a href="/start-10.html">CLI 安装</a></li></ul></div>
+    <div class="footer-col"><h5>实战</h5><ul><li><a href="/office.html">办公实战</a></li><li><a href="/office-01.html">整理文件夹</a></li></ul></div>
+    <div class="footer-col"><h5>文档</h5><ul><li><a href="/docs.html">文档中心</a></li><li><a href="/docs-skills.html">技能</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><p>© 2026 Codex 中文文档站 · 内容整理自官方文档。</p><p><a href="https://github.com/openai/codex" target="_blank" rel="noopener">OpenAI Codex</a></p></div>
+</footer>
+
+<script src="nav.js" defer></script>
+</body>
+</html>

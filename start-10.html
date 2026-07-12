@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>安装 CLI | Codex 中文文档站</title>
+  <meta name="description" content="Codex CLI 安装：检查 Node / npm / git 环境，npm install -g @openai/codex 安装，codex 登录，第一次只读任务，常见安装失败排查。" />
+  <link rel="canonical" href="https://codex.hermesai.top/start-10.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="安装 Codex CLI" />
+  <meta property="og:url" content="https://codex.hermesai.top/start-10.html" />
+  <meta name="robots" content="index, follow" />
+  <link rel="stylesheet" href="assets/site.css" />
+</head>
+<body>
+<div id="nav-mount"></div>
+
+<div class="content">
+  <nav class="breadcrumb"><a href="/index.html">首页</a><span class="sep">/</span><a href="/start.html">快速上手</a><span class="sep">/</span><span class="current">安装 CLI</span></nav>
+
+  <div class="post-hero">
+    <span class="post-eyebrow">快速上手 · 开发者路径</span>
+    <h1>安装 Codex CLI</h1>
+    <div class="post-meta"><span>官方资料核对 2026-05</span></div>
+    <p class="post-summary">Codex CLI 让你在终端里检查、编辑、运行代码。本页覆盖安装与登录，桌面端、ChatGPT、Cloud 与 IDE 入口在入口地图中分别展开。</p>
+  </div>
+
+  <div class="post-body">
+    <h2>安装前检查</h2>
+    <p>官方建议的 CLI 运行环境：</p>
+    <div class="tbl-wrap">
+      <table class="doc-table">
+        <thead><tr><th>项目</th><th>建议</th></tr></thead>
+        <tbody>
+          <tr><td>操作系统</td><td>macOS 12+、Ubuntu 20.04+ / Debian 10+、Windows 11（WSL2）</td></tr>
+          <tr><td>Git</td><td>推荐 2.23+，便于 PR 辅助能力</td></tr>
+          <tr><td>内存</td><td>4GB 起步，8GB 更稳</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>本地先确认环境：</p>
+    <div class="code-block">node -v
+npm -v
+git --version</div>
+
+    <h2>安装 CLI</h2>
+    <p>常见安装方式（npm）：</p>
+    <div class="code-block">npm install -g @openai/codex</div>
+    <p>更新到最新版本：</p>
+    <div class="code-block">npm install -g @openai/codex@latest</div>
+    <p>检查版本：</p>
+    <div class="code-block">codex --version</div>
+    <div class="tip-box">💡 也可用官方一键脚本：<code>curl -fsSL https://chatgpt.com/codex/install.sh | sh</code>，支持 macOS / Windows / Linux。</div>
+
+    <h2>登录方式</h2>
+    <p>运行 <code>codex</code>，根据终端提示用 ChatGPT 账号或 API key 完成登录。</p>
+    <div class="code-block">codex</div>
+
+    <h2>第一次只读任务</h2>
+    <p>进入一个本地项目根目录，先让 Codex 只读仓库、不要改动文件：</p>
+    <div class="code-block">cd path/to/your/project
+codex</div>
+    <div class="code-block"><span class="c-comment"># 在 TUI 中输入：</span>
+请先阅读这个仓库的目录结构、README、包管理器配置和测试配置。不要修改文件。请总结：
+1. 项目用途
+2. 主要技术栈
+3. 如何安装依赖和运行测试
+4. 你建议我下一步交给你的 3 个低风险任务</div>
+
+    <h2>安装失败时怎么判断</h2>
+    <div class="tbl-wrap">
+      <table class="doc-table">
+        <thead><tr><th>现象</th><th>可能原因</th><th>处理方式</th></tr></thead>
+        <tbody>
+          <tr><td><code>codex</code> 命令找不到</td><td>npm global bin 未进 PATH</td><td>查看 <code>npm bin -g</code>，把目录加入 shell PATH</td></tr>
+          <tr><td>登录后仍提示无权限</td><td>账号计划 / 组织策略 / 会话状态</td><td>重新登录，查看 Help Center 计划说明</td></tr>
+          <tr><td>Windows 运行异常</td><td>未用 WSL2 或 shell 环境不完整</td><td>按官方建议用 Windows 11 + WSL2</td></tr>
+          <tr><td>仓库命令跑不起来</td><td>依赖未装 / 本地环境缺失</td><td>先安装项目依赖，再让 Codex 读测试配置</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="related">
+      <h3>下一步</h3>
+      <ul>
+        <li><a href="/docs-cli.html">Codex CLI 使用指南（命令与审批）</a></li>
+        <li><a href="/start-01.html">Codex 是什么 · 入口对照</a></li>
+        <li><a href="/docs-skills.html">技能与插件</a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand"><h4>Codex 中文文档站</h4><p>OpenAI Codex 中文教程与文档。</p></div>
+    <div class="footer-col"><h5>上手</h5><ul><li><a href="/start.html">快速上手</a></li><li><a href="/start-10.html">CLI 安装</a></li><li><a href="/start-02.html">App 安装</a></li></ul></div>
+    <div class="footer-col"><h5>实战</h5><ul><li><a href="/office.html">办公实战</a></li><li><a href="/office-05.html">造工具</a></li></ul></div>
+    <div class="footer-col"><h5>文档</h5><ul><li><a href="/docs.html">文档中心</a></li><li><a href="/docs-cli.html">CLI</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><p>© 2026 Codex 中文文档站 · 内容整理自官方文档。</p><p><a href="https://github.com/openai/codex" target="_blank" rel="noopener">OpenAI Codex</a></p></div>
+</footer>
+
+<script src="nav.js" defer></script>
+</body>
+</html>

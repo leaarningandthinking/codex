@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>数据清洗：乱报名表变统计数据 | Codex 中文文档站</title>
+  <meta name="description" content="用 Codex 把重复、缺失、格式混乱的报名表处理成可复查、可汇总的结果：先说表格在哪，再补字段规则与去重口径，最后拿到清洗后表格与统计。" />
+  <link rel="canonical" href="https://codex.hermesai.top/office-03.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="数据清洗：乱报名表变统计" />
+  <meta property="og:url" content="https://codex.hermesai.top/office-03.html" />
+  <meta name="robots" content="index, follow" />
+  <link rel="stylesheet" href="assets/site.css" />
+</head>
+<body>
+<div id="nav-mount"></div>
+
+<div class="content">
+  <nav class="breadcrumb"><a href="/index.html">首页</a><span class="sep">/</span><a href="/office.html">办公实战</a><span class="sep">/</span><span class="current">03 乱报名表变统计</span></nav>
+
+  <div class="post-hero">
+    <span class="post-eyebrow">💼 办公实战 · 03</span>
+    <h1>数据清洗：乱报名表变统计数据</h1>
+    <div class="post-meta"><span>场景：重复、缺失、格式混乱的报名表</span></div>
+    <p class="post-summary">把重复、缺失、格式混乱的报名表，处理成可复查、可汇总的结果。关键是把“去重口径、必填字段、怎么算统计”补清楚，结果才能放心用。</p>
+  </div>
+
+  <div class="post-body">
+    <h2>问 · 先说表有多乱</h2>
+    <div class="code-block"><span class="c-comment">你：</span>
+我有一张活动报名表，里面有重复行、手机号格式不统一、还有空白必填项。我要按城市统计人数，但数据没法直接用的样子。</div>
+
+    <h2>补 · 把字段规则和去重口径说清</h2>
+    <div class="code-block"><span class="c-comment">你：</span>
+表在桌面“报名表_raw.xlsx”。按“姓名+手机号”去重；手机号统一成 11 位；城市从“所在地区”字段提取。缺失关键信息的行单独列出来，不要删。最后给我一张干净表和按城市的统计。</div>
+    <p>补的是：去重键、格式归一规则、缺失处理底线（单列不删）、以及最终想要的输出（干净表 + 统计）。</p>
+
+    <h2>做 · 拿到可复查的结果</h2>
+    <p>Codex 产出两张表：一张清洗后的报名表，一张按城市的人数统计；并把所有“被标为缺失/疑似重复”的行单独汇总，方便你人工复核而不是盲信自动结果。</p>
+    <div class="code-block">报名表_clean.xlsx
+报名表_统计.md   # 按城市人数
+报名表_待复核.xlsx  # 缺失/异常行</div>
+
+    <div class="tip-box">💡 数据清洗最怕“自动改了你看不到”。让 Codex 把异常行单列出来，你只复核一小撮，而不是全盘信任。</div>
+
+    <div class="related">
+      <h3>同系列</h3>
+      <ul>
+        <li><a href="/office-01.html">01 整理混乱文件夹</a></li>
+        <li><a href="/office-05.html">05 从零造工具：格式转换器</a></li>
+        <li><a href="/office.html">返回办公实战总览</a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand"><h4>Codex 中文文档站</h4><p>OpenAI Codex 中文教程与文档。</p></div>
+    <div class="footer-col"><h5>实战</h5><ul><li><a href="/office.html">总览</a></li><li><a href="/office-03.html">数据清洗</a></li><li><a href="/office-01.html">整理文件夹</a></li></ul></div>
+    <div class="footer-col"><h5>上手</h5><ul><li><a href="/start.html">快速上手</a></li><li><a href="/start-06.html">第一个任务</a></li></ul></div>
+    <div class="footer-col"><h5>文档</h5><ul><li><a href="/docs.html">文档中心</a></li><li><a href="/docs-skills.html">技能</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><p>© 2026 Codex 中文文档站 · 整理自 Codex-叉叉 办公实战课。</p><p><a href="https://github.com/openai/codex" target="_blank" rel="noopener">OpenAI Codex</a></p></div>
+</footer>
+
+<script src="nav.js" defer></script>
+</body>
+</html>
