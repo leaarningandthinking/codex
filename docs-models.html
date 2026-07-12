@@ -2,184 +2,23 @@
 <html lang="zh-CN" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
+  <meta http-equiv="refresh" content="0; url=/docs-guide.html#ch6" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>模型、推理强度与额度 | Codex 中文文档站</title>
-  <meta name="description" content="Codex 模型：gpt-5.6 Sol / Terra / Luna 与 gpt-5.5 能力对比、Sol/Terra/Luna 怎么选、App 的 Power 模式对应关系、推理强度（Light/Medium/High/Max/Ultra）选择、config.toml 配置默认模型，以及套餐、五小时窗口额度、Credits 费率与功能可用性差异。" />
-  <link rel="canonical" href="https://codex.hermesai.top/docs-models.html" />
-  <meta property="og:type" content="article" />
-  <meta property="og:title" content="Codex 模型、推理强度与额度" />
-  <meta property="og:url" content="https://codex.hermesai.top/docs-models.html" />
-  <meta name="robots" content="index, follow" />
+  <title>模型与推理强度（已合并） | Codex 中文文档站</title>
+  <meta name="robots" content="noindex, follow" />
+  <link rel="canonical" href="https://codex.hermesai.top/docs-guide.html#ch6" />
   <link rel="stylesheet" href="assets/site.css" />
 </head>
 <body>
 <div id="nav-mount"></div>
-
 <div class="content">
-  <nav class="breadcrumb"><a href="/index.html">首页</a><span class="sep">/</span><a href="/docs.html">文档中心</a><span class="sep">/</span><span class="current">模型与推理强度</span></nav>
-
-  <div class="post-hero">
-    <span class="post-eyebrow">📖 文档 · 模型</span>
-    <h1>模型、推理强度与额度</h1>
-    <div class="post-meta"><span>按能力、速度、成本与推理需求选择</span></div>
-    <p class="post-summary">选 Codex 时要定两件事：<strong>用哪个模型</strong>决定"谁来干、擅长什么"，<strong>用多强的推理</strong>决定"它想得多认真"。推理强度越高，结果可能越好，但更慢、更费额度。建议先用默认强度，需要更深入规划或分析时再提高。额度与价格取决于你的 ChatGPT 套餐与任务类型。</p>
-  </div>
-
-  <div class="post-body">
-    <div class="tip-box">💡 一句话：先选模型，再按任务挑推理强度。普通任务用默认模型 + 中推理；复杂 bug 用高推理；简单改文案用低推理。不要所有任务都开最高推理。</div>
-
-    <h2>推荐模型</h2>
-    <p>当前主力是 <code>gpt-5.6</code> 系列（Sol / Terra / Luna），上一代 <code>gpt-5.5</code> 仍可继续用。下表「不支持」列标出该模型当前<strong>无法运行在哪类任务</strong>上。</p>
-    <div class="tbl-wrap">
-      <table class="doc-table">
-        <thead><tr><th>模型</th><th>定位</th><th>不支持</th></tr></thead>
-        <tbody>
-          <tr><td><strong>gpt-5.6-sol</strong></td><td>旗舰，复杂编码 / Computer Use / 研究 / 网安最强</td><td>Codex 云端</td></tr>
-          <tr><td><strong>gpt-5.6-terra</strong></td><td>均衡日常，低成本媲美 GPT-5.5</td><td>Codex 云端</td></tr>
-          <tr><td><strong>gpt-5.6-luna</strong></td><td>快速经济，适合边界清晰、可重复工作</td><td>Codex 云端</td></tr>
-          <tr><td><strong>gpt-5.5</strong></td><td>上一代前沿，复杂编码 / 知识工作 / 研究</td><td>—</td></tr>
-          <tr><td><strong>gpt-5.3-codex-spark</strong></td><td>仅文本研究预览，近实时编码迭代（Pro 可用）</td><td>Web / 云端 / Credits / API</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p>默认 <strong>Power</strong> 设置使用 <code>gpt-5.6-sol</code> + 中等推理强度；需要更深入推理转向 <strong>Powerful</strong>；想更快更省转向 <strong>Efficient</strong>；选 <code>gpt-5.6-luna</code> 或自选模型/强度请打开 <strong>Advanced</strong>。</p>
-
-    <h2>怎么选 Sol / Terra / Luna</h2>
-    <ul>
-      <li><strong>Sol</strong>：复杂、开放式工作。模糊、困难或高价值任务，需要分析、判断或打磨。</li>
-      <li><strong>Terra</strong>：务实通用。过去交给 GPT-5.5 的日常工作，可优先从 Terra 开始。</li>
-      <li><strong>Luna</strong>：清晰、可重复。提取、分类、转换、结构化摘要等高吞吐任务。</li>
-    </ul>
-    <div class="tip-box">🤔 不确定选哪个？先选 <strong>Sol</strong>。它最全面，代价只是稍慢稍贵；等熟悉后再按任务降本。</div>
-
-    <h2>App 的 Power 模式与模型对应</h2>
-    <p>桌面 App 把"模型 + 推理强度"打包成几个易懂档位，不用手动调参：</p>
-    <div class="tbl-wrap">
-      <table class="doc-table">
-        <thead><tr><th>模式</th><th>默认模型</th><th>推理强度</th><th>适合</th></tr></thead>
-        <tbody>
-          <tr><td><strong>Power</strong></td><td>gpt-5.6-sol</td><td>中</td><td>默认档，大多数任务</td></tr>
-          <tr><td><strong>Powerful</strong></td><td>gpt-5.6-sol</td><td>高</td><td>需要更深入规划 / 分析</td></tr>
-          <tr><td><strong>Efficient</strong></td><td>gpt-5.6-terra / luna</td><td>低~中</td><td>更快更省的日常活</td></tr>
-          <tr><td><strong>Advanced</strong></td><td>自选</td><td>自选</td><td>指定具体模型或强度</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <h2>选择推理强度</h2>
-    <p>优先用能产出所需结果的最低推理强度；只有需要时再提高。强度越高越慢、越费额度。</p>
-    <div class="tbl-wrap">
-      <table class="doc-table">
-        <thead><tr><th>强度</th><th>适用</th></tr></thead>
-        <tbody>
-          <tr><td>Light / Low</td><td>快速且范围明确的任务</td></tr>
-          <tr><td>Medium</td><td>速度与深度平衡，需一定规划</td></tr>
-          <tr><td>High / Extra High</td><td>多步骤、多来源、多权衡的困难任务</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <ul>
-      <li><strong>Max</strong>：给所选模型更多时间深入推理，适合最困难且深度优先的问题。</li>
-      <li><strong>Ultra</strong>：用子智能体并行处理可拆分的复杂任务；大多数任务并不需要。</li>
-    </ul>
-    <div class="tip-box">💰 省额度建议：小任务不开最高推理；不要一次让 Codex 扫整个项目；不要反复让它大范围重构；能指定文件就指定文件；复杂任务先 <code>/plan</code> 再修改。</div>
-
-    <h2>配置默认本地模型</h2>
-    <p>桌面 App、CLI 与 IDE 扩展共用同一个 <code>config.toml</code>。指定模型：</p>
-    <div class="code-block">model = "gpt-5.6"</div>
-    <p>未指定时使用推荐模型。云端任务目前无法更改默认模型。</p>
-
-    <h2>套餐与额度</h2>
-    <p>Codex 已包含在你的 ChatGPT Free / Go / Plus / Pro / Business / Edu / Enterprise 套餐中，两者共享使用量。额度与功能可用性取决于计划、地区与工作区设置。</p>
-    <div class="tbl-wrap">
-      <table class="doc-table">
-        <thead><tr><th>套餐</th><th>价格</th><th>Codex 能力要点</th></tr></thead>
-        <tbody>
-          <tr><td>Free</td><td>$0 / 月</td><td>简短编码任务体验，额度与功能随账号/地区/推出阶段变化</td></tr>
-          <tr><td>Go</td><td>$8 / 月</td><td>轻量编码任务</td></tr>
-          <tr><td>Plus</td><td>$20 / 月</td><td>Web / CLI / IDE / iOS 中使用 Codex；GPT-5.6 系列（Sol / Terra / Luna）；可用 ChatGPT credits 扩展</td></tr>
-          <tr><td>Pro</td><td>$100 / 月起</td><td>可用 GPT-5.3-Codex-Spark（研究预览）；用量可达 Plus 的 5 倍或 20 倍</td></tr>
-          <tr><td>Business</td><td>$20–25 / 用户 / 月</td><td>安全专用工作区，SAML SSO、MFA 等基础管理控制</td></tr>
-          <tr><td>Enterprise / Edu</td><td>联系销售</td><td>SCIM、EKM、RBAC、审计日志等企业级安全</td></tr>
-          <tr><td>API key</td><td>按 token 计费</td><td>CLI / SDK / IDE 中使用；不含 GitHub 评审、Slack 等云端功能</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <h3>使用限制 / 额度</h3>
-    <ul>
-      <li>能发多少条 Codex 消息，取决于模型、任务规模复杂度，以及任务在本地还是云端运行。</li>
-      <li>本地消息与云端任务共享一个<strong>五小时窗口</strong>，可能还有额外每周限制。</li>
-      <li>进行中的会话轮次若达到限制，在公平使用限制内智能体仍可完成该轮工作。</li>
-      <li>Plus / Pro 用户达到限制后可购买额外 credits，无需升级计划。</li>
-    </ul>
-
-    <h3>本地消息额度估算（每 5 小时窗口）</h3>
-    <div class="tbl-wrap">
-      <table class="doc-table">
-        <thead><tr><th>模型</th><th>Plus / Business</th><th>Pro 5x</th><th>Pro 20x</th><th>API key</th></tr></thead>
-        <tbody>
-          <tr><td>GPT-5.6 Sol</td><td>15–90</td><td>75–450</td><td>300–1800</td><td>按用量</td></tr>
-          <tr><td>GPT-5.6 Terra</td><td>20–110</td><td>100–550</td><td>400–2200</td><td>按用量</td></tr>
-          <tr><td>GPT-5.6 Luna</td><td>50–280</td><td>250–1400</td><td>1000–5600</td><td>按用量</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <h3>Credits 费率（示例，每百万 token）</h3>
-    <div class="tbl-wrap">
-      <table class="doc-table">
-        <thead><tr><th>模型</th><th>输入 token</th><th>缓存输入</th><th>输出 token</th></tr></thead>
-        <tbody>
-          <tr><td>GPT-5.6 Sol</td><td>125</td><td>12.5</td><td>750</td></tr>
-          <tr><td>GPT-5.6 Terra</td><td>62.5</td><td>6.25</td><td>375</td></tr>
-          <tr><td>GPT-5.6 Luna</td><td>25</td><td>2.5</td><td>150</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <h3>功能可用性差异（节选）</h3>
-    <div class="tbl-wrap">
-      <table class="doc-table">
-        <thead><tr><th>功能</th><th>Plus</th><th>Pro</th><th>Business</th><th>Enterprise/Edu</th><th>API key</th></tr></thead>
-        <tbody>
-          <tr><td>Codex 云端</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>❌</td></tr>
-          <tr><td>Web 中的 Work</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>❌</td></tr>
-          <tr><td>桌面 App（本地任务）</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td></tr>
-          <tr><td>CLI / IDE 扩展</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td></tr>
-          <tr><td>Codex-Spark 研究预览</td><td>❌</td><td>✅</td><td>❌</td><td>❌</td><td>❌</td></tr>
-          <tr><td>GitHub 代码评审 / Slack</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>❌</td></tr>
-          <tr><td>SAML SSO / MFA</td><td>❌</td><td>❌</td><td>✅</td><td>✅</td><td>❌</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="tip-box">💡 功能可能受计划、地区、账号、工作区策略和推出阶段影响。完整费率与功能矩阵见 <a href="/docs-pricing.html">定价与额度</a> 页，并以账号中显示的状态为准。</div>
-
-    <div class="os-note">⚠️ 已弃用：通过 ChatGPT 登录时，<code>gpt-5.2</code> 与 <code>gpt-5.3-codex</code> 已弃用，请更新到最新模型。某些对登录方式弃用的模型仍可通过 API key 使用。</div>
-
-    <div class="related">
-      <h3>相关</h3>
-      <ul>
-        <li><a href="/docs-pricing.html">定价与额度（完整版）</a></li>
-        <li><a href="/docs-cli.html">Codex CLI</a></li>
-        <li><a href="/start-10.html">安装 CLI</a></li>
-        <li><a href="/start-02.html">桌面 App 与套餐限制</a></li>
-      </ul>
-    </div>
+  <div class="post-body" style="padding:60px 20px;text-align:center;">
+    <h2>本页已合并到小白指南</h2>
+    <p>「模型、推理强度与额度」的内容已收录在 <a href="/docs-guide.html#ch6">小白指南 · 第六章「模型、推理强度与额度」</a>。</p>
+    <p><a href="/docs-guide.html#ch6" style="font-size:1.2em;">-> 前往阅读</a></p>
   </div>
 </div>
-
-<footer class="site-footer">
-  <div class="footer-inner">
-    <div class="footer-brand"><h4>Codex 中文文档站</h4><p>OpenAI Codex 中文教程与文档。</p></div>
-    <div class="footer-col"><h5>文档</h5><ul><li><a href="/docs.html">文档中心</a></li><li><a href="/docs-models.html">模型</a></li><li><a href="/docs-pricing.html">定价</a></li></ul></div>
-    <div class="footer-col"><h5>上手</h5><ul><li><a href="/start.html">快速上手</a></li><li><a href="/start-10.html">CLI 安装</a></li></ul></div>
-    <div class="footer-col"><h5>实战</h5><ul><li><a href="/office.html">办公实战</a></li><li><a href="/office-05.html">造工具</a></li></ul></div>
-  </div>
-  <div class="footer-bottom"><p>© 2026 Codex 中文文档站 · 内容整理自官方文档。</p><p><a href="https://github.com/openai/codex" target="_blank" rel="noopener">OpenAI Codex</a></p></div>
-</footer>
-
 <script src="nav.js" defer></script>
 <script src="sidebar.js" defer></script>
 </body>

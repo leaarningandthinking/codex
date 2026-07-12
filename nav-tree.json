@@ -3,84 +3,34 @@
     "group": "快速上手",
     "items": [
       {
-        "label": "Codex 是什么 | Codex 中文文档站",
+        "label": "Codex 是什么",
         "href": "/start-01.html",
         "key": "start-01"
       },
       {
-        "label": "桌面 App 下载与安装 | Codex 中文文档站",
+        "label": "桌面 App 下载与安装",
         "href": "/start-02.html",
         "key": "start-02"
       },
       {
-        "label": "用 Codex 完成第一个任务 | Codex 中文文档站",
+        "label": "用 Codex 完成第一个任务",
         "href": "/start-06.html",
         "key": "start-06"
       },
       {
-        "label": "任务设计 | Codex 中文文档站",
+        "label": "任务设计",
         "href": "/start-07.html",
         "key": "start-07"
       },
       {
-        "label": "安装 CLI | Codex 中文文档站",
+        "label": "安装 CLI",
         "href": "/start-10.html",
         "key": "start-10"
       },
       {
-        "label": "快速上手 | Codex 中文文档站",
+        "label": "快速上手总览",
         "href": "/start.html",
         "key": "start"
-      }
-    ]
-  },
-  {
-    "group": "办公实战",
-    "items": [
-      {
-        "label": "开箱即用：整理混乱文件夹 | Codex 中文文档站",
-        "href": "/office-01.html",
-        "key": "office-01"
-      },
-      {
-        "label": "快速提案：散装资料变方案 | Codex 中文文档站",
-        "href": "/office-02.html",
-        "key": "office-02"
-      },
-      {
-        "label": "数据清洗：乱报名表变统计数据 | Codex 中文文档站",
-        "href": "/office-03.html",
-        "key": "office-03"
-      },
-      {
-        "label": "高效设计：一句想法变 PPT 初稿 | Codex 中文文档站",
-        "href": "/office-04.html",
-        "key": "office-04"
-      },
-      {
-        "label": "从零造工具：CSV / Markdown 本地转换器 | Codex 中文文档站",
-        "href": "/office-05.html",
-        "key": "office-05"
-      },
-      {
-        "label": "批量处理：一堆活动截图一次整理好 | Codex 中文文档站",
-        "href": "/office-06.html",
-        "key": "office-06"
-      },
-      {
-        "label": "知识点到短视频：会员积分讲得不生硬 | Codex 中文文档站",
-        "href": "/office-07.html",
-        "key": "office-07"
-      },
-      {
-        "label": "长素材到高光：直播回放拆成剪辑清单 | Codex 中文文档站",
-        "href": "/office-08.html",
-        "key": "office-08"
-      },
-      {
-        "label": "办公实战 · 8 个真实场景 | Codex 中文文档站",
-        "href": "/office.html",
-        "key": "office"
       }
     ]
   },
@@ -88,44 +38,64 @@
     "group": "文档中心",
     "items": [
       {
-        "label": "Codex 小白指南（完整版） | Codex 中文文档站",
+        "label": "小白指南（完整版）",
         "href": "/docs-guide.html",
         "key": "docs-guide"
       },
       {
-        "label": "快速开始 | Codex 中文文档站",
-        "href": "/docs-quickstart.html",
-        "key": "docs-quickstart"
-      },
-      {
-        "label": "文档中心 | Codex 中文文档站",
+        "label": "文档中心",
         "href": "/docs.html",
         "key": "docs"
       }
     ]
   },
   {
-    "group": "开发者",
+    "group": "办公实战",
     "items": [
       {
-        "label": "Codex CLI 使用指南 | Codex 中文文档站",
-        "href": "/docs-cli.html",
-        "key": "docs-cli"
+        "label": "整理混乱文件夹",
+        "href": "/office-01.html",
+        "key": "office-01"
       },
       {
-        "label": "模型、推理强度与额度 | Codex 中文文档站",
-        "href": "/docs-models.html",
-        "key": "docs-models"
+        "label": "散装资料变方案",
+        "href": "/office-02.html",
+        "key": "office-02"
       },
       {
-        "label": "定价说明 | Codex 中文文档站",
-        "href": "/docs-pricing.html",
-        "key": "docs-pricing"
+        "label": "乱报名表变统计数据",
+        "href": "/office-03.html",
+        "key": "office-03"
       },
       {
-        "label": "技能与插件 | Codex 中文文档站",
-        "href": "/docs-skills.html",
-        "key": "docs-skills"
+        "label": "一句想法变 PPT 初稿",
+        "href": "/office-04.html",
+        "key": "office-04"
+      },
+      {
+        "label": "CSV / Markdown 本地转换器",
+        "href": "/office-05.html",
+        "key": "office-05"
+      },
+      {
+        "label": "批量整理活动截图",
+        "href": "/office-06.html",
+        "key": "office-06"
+      },
+      {
+        "label": "会员积分讲得不生硬",
+        "href": "/office-07.html",
+        "key": "office-07"
+      },
+      {
+        "label": "直播回放拆成剪辑清单",
+        "href": "/office-08.html",
+        "key": "office-08"
+      },
+      {
+        "label": "办公实战 · 8 个真实场景",
+        "href": "/office.html",
+        "key": "office"
       }
     ]
   },
@@ -133,7 +103,7 @@
     "group": "其他",
     "items": [
       {
-        "label": "Codex 中文文档站 | 越用越懂你的 AI 编程智能体",
+        "label": "首页",
         "href": "/index.html",
         "key": "index"
       }

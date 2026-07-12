@@ -2,87 +2,23 @@
 <html lang="zh-CN" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
+  <meta http-equiv="refresh" content="0; url=/docs-guide.html#ch7" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>技能与插件 | Codex 中文文档站</title>
-  <meta name="description" content="ChatGPT Skills 与 Plugins：用 skill 固化可复用工作流，用 plugin 接入 GitHub / Drive / Slack 等工具；创建 skill 的四步法，以及用 $ 提及 skills。" />
-  <link rel="canonical" href="https://codex.hermesai.top/docs-skills.html" />
-  <meta property="og:type" content="article" />
-  <meta property="og:title" content="技能与插件" />
-  <meta property="og:url" content="https://codex.hermesai.top/docs-skills.html" />
-  <meta name="robots" content="index, follow" />
+  <title>技能与插件（已合并） | Codex 中文文档站</title>
+  <meta name="robots" content="noindex, follow" />
+  <link rel="canonical" href="https://codex.hermesai.top/docs-guide.html#ch7" />
   <link rel="stylesheet" href="assets/site.css" />
 </head>
 <body>
 <div id="nav-mount"></div>
-
 <div class="content">
-  <nav class="breadcrumb"><a href="/index.html">首页</a><span class="sep">/</span><a href="/docs.html">文档中心</a><span class="sep">/</span><span class="current">技能与插件</span></nav>
-
-  <div class="post-hero">
-    <span class="post-eyebrow">📖 文档 · 基础</span>
-    <h1>Skills 与 Plugins</h1>
-    <div class="post-meta"><span>为 ChatGPT 添加可复用工作流、专业知识和已连接工具</span></div>
-    <p class="post-summary">Skills 和 plugins 可以为 ChatGPT 提供正确的指令、资源与工具，帮助它稳定完成重复工作，减少你每次重复粘贴提示词、模板与流程。</p>
-  </div>
-
-  <div class="post-body">
-    <h2>两个概念</h2>
-    <ul>
-      <li><strong>skill</strong>：为特定任务或工作流打包指令与配套资源。</li>
-      <li><strong>plugin</strong>：可安装的组合包，可包含 skills、app，或二者皆有；app 由 MCP server 提供支持，也可包含自定义 ChatGPT UI。</li>
-    </ul>
-
-    <h2>用 skills 处理重复工作</h2>
-    <p>skill 是一套可复用工作流，为 ChatGPT 提供与任务相关的指导，固化你已在用的重复流程。一个 skill 可组合：</p>
-    <ul>
-      <li>帮助 ChatGPT 判断适用时机的名称与描述。</li>
-      <li>定义处理流程和预期结果的工作流指令。</li>
-      <li>模板、示例、品牌规范、schema 或连接工具等配套资源。</li>
-    </ul>
-    <p>当请求与 skill 用途匹配时，ChatGPT 可自行选择该 skill；也可从输入框显式选择。ChatGPT 支持 <code>@</code> 提及，Codex 支持用 <code>$</code> 提及 skills。</p>
-
-    <h2>创建 skills（四步）</h2>
-    <ol>
-      <li><strong>选择一项聚焦任务。</strong>记录你通常会提供的文件、链接或笔记，以及完成结果应达到的样子。</li>
-      <li><strong>向 ChatGPT 描述工作流。</strong>新建聊天，以 “Build me a skill…” 开始，说明目标、执行步骤、预期格式，以及始终包含或避免的内容，可附模板或优质示例。</li>
-      <li><strong>评审并试用草稿。</strong>检查指令，用真实请求测试；若遗漏步骤或偏离格式就继续调整。</li>
-      <li><strong>安装并复用。</strong>启用后 ChatGPT 可在相关请求中使用该 skill，也可显式选择；工作区允许时还能分享给团队成员。</li>
-    </ol>
-
-    <h2>用 plugins 接入工具</h2>
-    <p>plugins 让可复用能力更容易安装和共享，可把 skills 与 GitHub / Google Drive / Slack 等服务的 app 组合，也可包含提供额外工具与上下文的 MCP server。安装后可直接描述任务，或输入 <code>@</code> 选择具体 plugin 或其中的 skill。</p>
-
-    <h2>在 skill 与 plugin 之间选择</h2>
-    <ul>
-      <li>需要针对单一任务提供可复用指令 → 用 <strong>skill</strong>。</li>
-      <li>需要可安装组合包，把指令与连接服务或其他工具放一起 → 用 <strong>plugin</strong>。</li>
-    </ul>
-    <p>也可用 <strong>Record &amp; Replay</strong> 演示工作流并转成可复用 skill；要打包分发自己的组合包则创建 plugin。需要连接服务或公开 MCP 工具时，参见创建 app 与提交 plugins。</p>
-
-    <div class="tip-box">💡 把“问补做”里的高频办公流程（如资料变方案、报名表清洗）沉淀成 skill，下次 <code>$</code> 一提即可复用，免去重复交代。</div>
-
-    <div class="related">
-      <h3>相关</h3>
-      <ul>
-        <li><a href="/docs-cli.html">Codex CLI 中的 /skills</a></li>
-        <li><a href="/office.html">办公实战：可沉淀成 skill 的流程</a></li>
-        <li><a href="/docs.html">文档中心</a></li>
-      </ul>
-    </div>
+  <div class="post-body" style="padding:60px 20px;text-align:center;">
+    <h2>本页已合并到小白指南</h2>
+    <p>「Skills 与 Plugins」的内容已收录在 <a href="/docs-guide.html#ch7">小白指南 · 第七章「核心功能详解」</a>（§7.2~7.5）。</p>
+    <p><a href="/docs-guide.html#ch7" style="font-size:1.2em;">-> 前往阅读</a></p>
   </div>
 </div>
-
-<footer class="site-footer">
-  <div class="footer-inner">
-    <div class="footer-brand"><h4>Codex 中文文档站</h4><p>OpenAI Codex 中文教程与文档。</p></div>
-    <div class="footer-col"><h5>文档</h5><ul><li><a href="/docs.html">文档中心</a></li><li><a href="/docs-skills.html">技能</a></li><li><a href="/docs-models.html">模型</a></li></ul></div>
-    <div class="footer-col"><h5>上手</h5><ul><li><a href="/start.html">快速上手</a></li><li><a href="/start-10.html">CLI 安装</a></li></ul></div>
-    <div class="footer-col"><h5>实战</h5><ul><li><a href="/office.html">办公实战</a></li><li><a href="/office-05.html">造工具</a></li></ul></div>
-  </div>
-  <div class="footer-bottom"><p>© 2026 Codex 中文文档站 · 内容整理自官方文档。</p><p><a href="https://github.com/openai/codex" target="_blank" rel="noopener">OpenAI Codex</a></p></div>
-</footer>
-
 <script src="nav.js" defer></script>
 <script src="sidebar.js" defer></script>
 </body>
