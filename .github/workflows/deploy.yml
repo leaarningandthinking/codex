@@ -50,6 +50,9 @@ jobs:
             cp office-*.html /var/www/codex/
             cp docs-*.html /var/www/codex/
             cp nav.js /var/www/codex/
+            cp sidebar.js /var/www/codex/
+            cp nav-tree.json /var/www/codex/
+            cp search-index.json /var/www/codex/
             cp robots.txt /var/www/codex/
             cp sitemap.xml /var/www/codex/
             cp favicon.svg /var/www/codex/ 2>/dev/null || true

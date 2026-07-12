@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Codex 小白指南（完整版） | Codex 中文文档站</title>
+  <meta name="description" content="面向小白的 Codex 完整使用指南：从是什么、安装准备、四种入口、第一次上手、安全权限，到模型推理额度、核心功能、标准六步工作流、实战案例与附录排查。" />
+  <link rel="canonical" href="https://codex.hermesai.top/docs-guide.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Codex 小白指南（完整版）" />
+  <meta property="og:url" content="https://codex.hermesai.top/docs-guide.html" />
+  <meta name="robots" content="index, follow" />
+  <link rel="stylesheet" href="assets/site.css" />
+  <style>
+    .toc { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 18px 22px; margin: 6px 0 30px; }
+    .toc h2 { margin: 0 0 10px; font-size: 16px; }
+    .toc ol { margin: 0; padding-left: 20px; column-count: 2; column-gap: 36px; }
+    .toc li { margin: 5px 0; break-inside: avoid; }
+    .toc a { color: #6ea8fe; text-decoration: none; }
+    .toc a:hover { text-decoration: underline; }
+    @media (max-width: 640px) { .toc ol { column-count: 1; } }
+  </style>
+</head>
+<body>
+<div id="nav-mount"></div>
+
+<div class="content">
+  <nav class="breadcrumb"><a href="/index.html">首页</a><span class="sep">/</span><a href="/docs.html">文档中心</a><span class="sep">/</span><span class="current">小白指南（完整版）</span></nav>
+
+  <div class="post-hero">
+    <span class="post-eyebrow">📖 指南 · 从零到上手</span>
+    <h1>Codex 小白指南（完整版）</h1>
+    <div class="post-meta"><span>一份给新手的逻辑顺序手册</span></div>
+    <p class="post-summary">从"Codex 到底是什么"讲起，按 安装准备 → 选入口 → 第一次上手 → 安全权限 → 模型额度 → 核心功能 → 标准工作流 → 实战案例 → 附录排查 的顺序，带你一步一步用起来。本页是完整版，可当手册收藏。</p>
+  </div>
+
+  <div class="os-note">⚠️ 重要声明：本指南基于《Codex 橙皮书》（非官方开源指南，编著：泊舟）整理重写，并结合 Codex 中文文档站已有资料补充了模型名称、套餐价格等具体信息。Codex 更新很快，安装方式、模型名称、额度、价格、入口位置都可能变化；涉及具体功能与价格，请以 OpenAI 官方文档和你账号的实际显示为准。CC Switch、DeepSeek 等第三方接入方案仅为扩展方法记录，不属于 OpenAI 官方功能。</div>
+
+  <div class="post-body">
+    <div class="toc">
+      <h2>目录</h2>
+      <ol>
+        <li><a href="#ch1">先搞懂 Codex 是什么</a></li>
+        <li><a href="#ch2">安装前准备</a></li>
+        <li><a href="#ch3">选哪个入口：四种形态对比</a></li>
+        <li><a href="#ch4">第一次上手</a></li>
+        <li><a href="#ch5">安全与权限（一定要看）</a></li>
+        <li><a href="#ch6">模型、推理强度与额度</a></li>
+        <li><a href="#ch7">核心功能详解</a></li>
+        <li><a href="#ch8">标准工作流：六步法</a></li>
+        <li><a href="#ch9">实战案例库</a></li>
+        <li><a href="#ch10">附录：排查、第三方模型、术语表</a></li>
+      </ol>
+    </div>
+
+    <!-- ===================== 第一章 ===================== -->
+    <h2 id="ch1">一、先搞懂 Codex 是什么</h2>
+
+    <h3>1.1 一句话理解</h3>
+    <p>很多人第一次听到 Codex，会下意识把它当成"又一个 AI 写代码工具"。但如果只把它当成"帮我写代码的 ChatGPT"，你很容易低估它。</p>
+    <div class="tip-box">💡 <strong>Codex 不是一个"代码生成按钮"，而是一个可以进入项目现场的 AI 工程助手。</strong>它能读项目、找文件、理解上下文、制定计划、修改代码、运行命令、检查结果，最后把改动整理成可以 review（检查）的结果。</div>
+    <p>AI 编程工具的进化，简单说就是四步走：</p>
+    <div class="tbl-wrap">
+      <table class="doc-table">
+        <thead><tr><th>时代</th><th>代表</th><th>它像什么</th><th>你能得到什么</th></tr></thead>
+        <tbody>
+          <tr><td>2021</td><td>Copilot 补全</td><td>更聪明的输入法</td><td>补全下一行代码</td></tr>
+          <tr><td>2022</td><td>ChatGPT 对话</td><td>问答伙伴</td><td>解释报错、给思路，但要自己搬回项目</td></tr>
+          <tr><td>2023-2024</td><td>Cursor 协作</td><td>并肩改代码的同事</td><td>在编辑器里改函数、跨文件重构</td></tr>
+          <tr><td>2025</td><td><strong>Codex Agent</strong></td><td><strong>可以被交代任务的工程执行者</strong></td><td>读项目、修 bug、加功能、跑测试、整理 PR</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>一句话总结：<strong>Copilot 帮你补代码，ChatGPT 帮你想代码，Cursor 陪你改项目，而 Codex 开始帮你执行工程任务。</strong></p>
+
+    <h3>1.2 它和别的 AI 工具有什么区别</h3>
+    <p><strong>Codex vs ChatGPT</strong>：ChatGPT 像"顾问"（你问它，得到答案，然后自己去执行）；Codex 像"实习生"（你交代任务，它真的去干活、把活干完）。合理用法：<strong>先用 ChatGPT 想清楚，再用 Codex 做项目执行。</strong></p>
+    <p><strong>Codex vs Cursor</strong>：Cursor 像"AI 编辑器"，Codex 像"工程 Agent"。合理用法：<strong>用 Cursor 做日常编码和局部修改，用 Codex 做任务推进和工程交付。</strong></p>
+    <p><strong>Codex vs Claude Code</strong>：Claude Code 更像"终端里长期协作的 AI 工程搭档"（命令行、深度上下文、hooks/subagents 扩展）；Codex 更偏"OpenAI 生态里的多端工程 Agent"（App、CLI、IDE、Web 多个入口流转）。通常：<strong>喜欢终端长期协作选 Claude Code；已在用 ChatGPT/OpenAI 生态、想多端切换选 Codex。</strong></p>
+
+    <h3>1.3 Codex 能做什么（适合的任务）</h3>
+    <p>Codex 真正擅长的，是在<strong>真实项目里完成一组工程任务</strong>，大致分几类：</p>
+    <ul>
+      <li><strong>读懂陌生项目</strong>：技术栈、入口文件、核心模块、测试/构建命令、哪些文件不能随便动。</li>
+      <li><strong>解释代码、梳理逻辑</strong>：这个函数干嘛的、接口调用链路、状态从哪来、这个 bug 可能和哪些文件有关。</li>
+      <li><strong>修 bug / 加功能</strong>：可复现 bug、新增设置页、加表单校验、加接口、加导出按钮、优化前端页面。</li>
+      <li><strong>写测试、做重构</strong>：补单元测试、提取重复逻辑、拆分过长函数、封装 API 请求（但必须加边界，见下）。</li>
+      <li><strong>写文档、整理 PR</strong>：README、安装说明、接口文档、PR 描述、commit message、更新日志。</li>
+      <li><strong>跑命令、看 diff、做 review</strong>：运行测试/lint/typecheck/build，查看 git 状态与改动，检查修改结果。</li>
+    </ul>
+    <div class="tip-box">✅ 适合 Codex 的任务，通常有 6 个特点：<strong>目标明确、范围可控、上下文清楚、结果能验证、失败能回滚、风险可接受。</strong></div>
+
+    <h3>1.4 什么时候不适合直接交给它</h3>
+    <p>不建议直接让 Codex 处理：</p>
+    <ul>
+      <li>生产数据库、真实用户数据</li>
+      <li>支付核心逻辑、权限和安全核心模块</li>
+      <li>大规模架构迁移</li>
+      <li>没有备份的重要项目、没有测试的核心业务</li>
+      <li><strong>你自己也无法验收的任务</strong></li>
+    </ul>
+    <div class="os-note">⚠️ Codex 可以提高效率，但不能替你做判断。如果你判断不了结果对不对，就不要让它独立完成。</div>
+
+    <h3>1.5 四个使用入口</h3>
+    <div class="tbl-wrap">
+      <table class="doc-table">
+        <thead><tr><th>入口</th><th>是什么</th><th>适合谁</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Codex App</strong></td><td>桌面图形界面（Windows / macOS）</td><td><strong>小白首选，也是功能最强的</strong></td></tr>
+          <tr><td><strong>Codex CLI</strong></td><td>终端命令行版本</td><td>稍微懂终端的开发者</td></tr>
+          <tr><td><strong>Codex IDE Extension</strong></td><td>装进 VS Code / Cursor / Windsurf 的插件</td><td>喜欢在编辑器里干活的人</td></tr>
+          <tr><td><strong>Codex Web / Cloud</strong></td><td>网页版，连接 GitHub 在云端处理</td><td>想让 Codex 远程处理 GitHub 项目的人</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ===================== 第二章 ===================== -->
+    <h2 id="ch2">二、安装前准备</h2>
+
+    <h3>2.1 账号准备（个人用户）</h3>
+    <ul>
+      <li>一个 <strong>ChatGPT 账号</strong></li>
+      <li>能正常访问 ChatGPT / OpenAI 服务的网络</li>
+      <li>选择当前<strong>包含 Codex 的 ChatGPT 套餐</strong>（名称、额度、功能范围会变化，以官方页面和你账号显示为准）</li>
+    </ul>
+    <div class="tip-box">💡 本地学习优先用 <strong>ChatGPT 账号登录</strong>，比 API Key 登录更简单、更适合小白。</div>
+
+    <h3>2.2 系统准备</h3>
+    <ul>
+      <li><strong>Codex App</strong>：支持 macOS 和 Windows</li>
+      <li><strong>Codex CLI</strong>：支持 macOS、Windows 和 Linux</li>
+    </ul>
+
+    <h3>2.3 软件工具准备</h3>
+    <div class="tbl-wrap">
+      <table class="doc-table">
+        <thead><tr><th>工具</th><th>作用</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td>Git</td><td>让 Codex 能看代码变更、生成 diff、回滚</td><td>必装</td></tr>
+          <tr><td>VS Code / Cursor</td><td>查看和编辑代码</td><td>推荐</td></tr>
+          <tr><td>终端</td><td>PowerShell（Windows）/ Terminal（Mac）</td><td>系统自带</td></tr>
+          <tr><td>浏览器</td><td>登录 ChatGPT / OpenAI / GitHub</td><td>Chrome 等</td></tr>
+          <tr><td>Node.js</td><td>前端、Next.js、Vite 项目常用</td><td>按需</td></tr>
+          <tr><td>Python</td><td>脚本、自动化、数据处理</td><td>按需</td></tr>
+          <tr><td>GitHub 账号</td><td>用 Codex Cloud 或推送代码时需要</td><td>按需</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>2.4 项目目录准备（很重要）</h3>
+    <p>Codex 不是单纯聊天工具，它需要进入一个<strong>具体项目目录</strong>工作。官方入门流程也是：登录后选择电脑上的文件夹或 Git 仓库，再开始第一个任务。</p>
+    <p>建议提前建一个专门练习目录，例如 <code>D:\AI-Codex-Projects</code>（Windows）或 <code>~/AI-Codex-Projects</code>（Mac），里面放练习项目：</p>
+    <pre class="code-block">AI-Codex-Projects/
+├── hello-web/
+├── ai-tools-page/
+└── landing-page-demo/</pre>
+    <div class="tip-box">🚫 <strong>不要一开始就让 Codex 操作你最重要的真实项目。</strong> 先用练习项目熟悉它怎么改文件、跑命令、生成结果。</div>
+
+    <h3>2.5 权限与安全准备（必看）</h3>
+    <p>Codex 可以读取、修改文件，还能在项目目录里运行命令。所以安装前要注意：</p>
+    <div class="tbl-wrap">
+      <table class="doc-table">
+        <thead><tr><th>注意点</th><th>建议</th></tr></thead>
+        <tbody>
+          <tr><td>不要直接放重要文件</td><td>先用测试项目</td></tr>
+          <tr><td>不要把密码 / API Key 写在代码里</td><td>用 <code>.env</code> 文件，并避免上传</td></tr>
+          <tr><td>操作前先 Git 提交</td><td>方便回滚</td></tr>
+          <tr><td>看清 Codex 要执行的命令</td><td>不懂的命令先让它解释</td></tr>
+          <tr><td>不要给它整个 C 盘权限</td><td>只选择具体项目文件夹</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>推荐每个项目先初始化 Git：</p>
+    <pre class="code-block">git init
+git add .
+git commit -m "initial commit"</pre>
+    <p>这样 Codex 改坏了也可以回退。</p>
+
+    <!-- ===================== 第三章 ===================== -->
+    <h2 id="ch3">三、选哪个入口：四种形态对比</h2>
+    <div class="tbl-wrap">
+      <table class="doc-table">
+        <thead><tr><th>方式</th><th>适合谁</th><th>需要准备</th></tr></thead>
+        <tbody>
+          <tr><td>Codex App（桌面版）</td><td>小白、想要图形界面的人</td><td>Windows 或 macOS</td></tr>
+          <tr><td>Codex CLI</td><td>稍微懂终端的人</td><td>终端、Git、项目环境</td></tr>
+          <tr><td>Codex IDE Extension</td><td>用 VS Code / Cursor / Windsurf 的人</td><td>编辑器 + 插件</td></tr>
+          <tr><td>Codex Web / Cloud</td><td>想让 Codex 远程处理 GitHub 项目的人</td><td>GitHub 仓库</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tip-box">💡 新手建议：如果你主要做本地项目、网页练习和日常开发，<strong>优先从 Codex App 开始通常就够用了</strong>；等你熟悉 Git、终端和团队协作后，再逐步补 CLI、IDE Extension 和 Web / Cloud。</div>
+    <p>各入口在文档站也有独立介绍：<a href="/docs-quickstart.html">快速开始</a>、<a href="/docs-cli.html">Codex CLI 使用指南</a>。</p>
+
+    <!-- ===================== 第四章 ===================== -->
+    <h2 id="ch4">四、第一次上手</h2>
+
+    <h3>4.1 Codex App（新手最推荐）</h3>
+    <h4>下载与安装</h4>
+    <p><strong>macOS 安装</strong></p>
+    <ol>
+      <li>点击左上角苹果图标 →「关于本机」，确认芯片类型：Apple M1/M2/M3/M4 → 选 <strong>Apple Silicon 版本</strong>；Intel → 选 <strong>Intel 版本</strong>。</li>
+      <li>进入 Codex App 官方页面，下载对应版本，打开安装包，把 Codex 拖进「应用程序」文件夹。</li>
+      <li>第一次打开若提示"从互联网下载的应用"，选择「打开」即可。</li>
+    </ol>
+    <p><strong>Windows 安装</strong></p>
+    <ol>
+      <li>进入 Codex App 官方页面，选择 Windows 版本。</li>
+      <li>一般会跳转到 Microsoft Store 安装，点击「获取」或「安装」即可。</li>
+    </ol>
+
+    <h4>第一次打开</h4>
+    <p>登录完成后，系统会让你<strong>选择一个项目目录</strong>。可以理解为：Codex 要进哪个文件夹工作。</p>
+    <ul>
+      <li>新手建议第一次选一个干净的练习目录（如 <code>hello-codex</code>），不要直接选 C 盘，也不要一上来就选重要工作项目。</li>
+      <li>推荐结构：
+        <pre class="code-block">AI-Codex-Projects/
+└── hello-codex/
+    └── index.html</pre>
+      </li>
+    </ul>
+
+    <h4>必须懂的 6 个概念（用"公司"来类比）</h4>
+    <div class="tbl-wrap">
+      <table class="doc-table">
+        <thead><tr><th>概念</th><th>简单理解</th><th>公司类比</th></tr></thead>
+        <tbody>
+          <tr><td><strong>项目目录</strong></td><td>Codex 要进哪个文件夹工作</td><td>公司的地址</td></tr>
+          <tr><td><strong>项目列表</strong></td><td>你交给 Codex 的不同代码文件夹</td><td>公司的项目部</td></tr>
+          <tr><td><strong>Thread（对话）</strong></td><td>同一个项目里的一个任务对话</td><td>项目部里的一个员工</td></tr>
+          <tr><td><strong>任务窗口</strong></td><td>你和 Codex 对话、下指令的地方</td><td>给员工下指令的地方</td></tr>
+          <tr><td><strong>Review Pane</strong></td><td>检查 Codex 改了什么的地方</td><td>作业检查区</td></tr>
+          <tr><td><strong>Diff</strong></td><td>新增和删除的代码对比</td><td>作业前后对照</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tip-box">🧠 <strong>小白记住：项目 = 一个公司，thread = 公司里的一个员工。一个清楚的任务，开一个 thread。</strong> 不要把所有事情都塞进同一个 thread，否则项目会乱、Codex 也容易理解错边界。</div>
+
+    <h4>第一次推荐操作流程</h4>
+    <ol>
+      <li>登录 ChatGPT</li>
+      <li>选择一个练习项目目录</li>
+      <li>新建或选择一个 thread</li>
+      <li>在任务窗口输入一个简单任务</li>
+      <li>等 Codex 修改文件</li>
+      <li>打开 Review Pane</li>
+      <li>查看 diff</li>
+      <li>确认没问题后再继续修改</li>
+    </ol>
+    <p><strong>推荐第一个任务</strong>（足够简单，用来熟悉流程）：</p>
+    <pre class="code-block">请帮我做一个简单网页，要求：
+1. 黑色背景
+2. 页面中间显示大字 Hello, Codex
+3. 字体白色
+4. 页面整体水平和垂直居中
+5. 只使用 HTML 和 CSS</pre>
+
+    <h4>关于 Diff（最重要的一步）</h4>
+    <p>Diff 是代码改动对比。<strong>绿色 = 新增内容，红色 = 删除内容。</strong></p>
+    <div class="tip-box">👁️ 每次 Codex 完成任务后，<strong>先看 diff，再决定要不要接受</strong>。不要只看它的文字总结，也不要只看最终页面。因为 Codex 有时候可能会：顺手改了你没要求改的地方、删除了某些你还需要的代码、把简单代码改复杂、修改了多个文件但没说清楚。</div>
+
+    <h4>等待批准 / 归档</h4>
+    <ul>
+      <li><strong>等待批准</strong>：Codex 执行任务时经常需要你权限批准，会在对话处提示"等待批准"，点击允许后继续。</li>
+      <li><strong>归档（Archive）</strong>：把已完成、暂时不用的 thread 收起来，让任务列表更干净（不是删除代码，也不是合并代码）。</li>
+    </ul>
+
+    <h4>设置里要关注的两点</h4>
+    <ul>
+      <li><strong>剩余额度</strong>：查看当前账号额度、速率限制或使用情况（具体以界面为准）。</li>
+      <li><strong>对话窗口 / 权限控制</strong>：见下一章。</li>
+    </ul>
+
+    <h3>4.2 Codex CLI（命令行版）</h3>
+    <h4>安装</h4>
+    <p><strong>macOS / Linux（两种常见方式）</strong></p>
+    <p>方式一：npm 安装（已装 Node.js 推荐）</p>
+    <pre class="code-block">node -v      # 确认 Node.js 已装
+npm -v
+npm install -g @openai/codex
+codex --version</pre>
+    <p>方式二：Homebrew（Mac）</p>
+    <pre class="code-block">brew install --cask codex
+codex</pre>
+    <p><strong>Windows</strong></p>
+    <pre class="code-block">node -v
+npm -v
+npm install -g @openai/codex
+codex --version</pre>
+    <div class="os-note">⚠️ Windows 用户第一次使用时，建议不要在系统目录（C:\、桌面、下载文件夹、重要资料文件夹）里运行 Codex，先建练习目录如 <code>D:\AI-Codex-Projects\hello-codex</code>。</div>
+    <p>另一种安装方式（来自官方文档站）：</p>
+    <pre class="code-block">curl -fsSL https://chatgpt.com/codex/install.sh | sh</pre>
+
+    <h4>第一次运行与登录</h4>
+    <pre class="code-block">codex          # 启动，首次会提示登录</pre>
+    <p>两种登录方式：</p>
+    <ol>
+      <li><strong>用 ChatGPT 账号登录</strong>（小白首选）：<code>codex login</code> → 选 <code>Sign in with ChatGPT</code> → 浏览器打开登录页 → 登录后回传终端。</li>
+      <li><strong>用 OpenAI API Key 登录</strong>（开发者/自动化/CI）：设置环境变量后 <code>codex login --with-api-key</code>。</li>
+    </ol>
+    <div class="os-note">⚠️ API Key 很敏感：不要写进代码、不要发别人、不要截图公开、不要上传 GitHub、不要放进 README 或前端网页。泄露了立刻去 OpenAI Platform 删除或重新生成。</div>
+    <pre class="code-block">codex login status     # 检查登录状态
+codex logout          # 退出登录</pre>
+
+    <h4>新手最该记住的 10 个终端命令</h4>
+    <div class="tbl-wrap">
+      <table class="doc-table">
+        <thead><tr><th>排名</th><th>命令</th><th>为什么重要</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td><code>codex</code></td><td>启动 Codex CLI</td></tr>
+          <tr><td>2</td><td><code>codex login</code></td><td>登录账号</td></tr>
+          <tr><td>3</td><td><code>codex login status</code></td><td>检查登录状态</td></tr>
+          <tr><td>4</td><td><code>codex doctor</code></td><td>排查环境问题</td></tr>
+          <tr><td>5</td><td><code>codex --version</code></td><td>查看版本</td></tr>
+          <tr><td>6</td><td><code>codex resume --last</code></td><td>接着上次任务继续</td></tr>
+          <tr><td>7</td><td><code>codex archive</code></td><td>归档不用的任务</td></tr>
+          <tr><td>8</td><td><code>codex update</code></td><td>更新 Codex</td></tr>
+          <tr><td>9</td><td><code>codex exec "任务"</code></td><td>一次性执行任务</td></tr>
+          <tr><td>10</td><td><code>codex logout</code></td><td>退出登录</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>推荐新手工作流：</p>
+    <pre class="code-block">cd 项目目录
+git status
+codex                 # 启动，输入任务
+/diff                 # 看改动
+git diff              # 再在 Git 里检查一次
+git add .
+git commit -m "说明"
+codex archive         # 或 /quit 退出</pre>
+
+    <h4>TUI 常用命令（进入 Codex 后输入，以 <code>/</code> 开头）</h4>
+    <p>新手最该记住的 8 个：</p>
+    <div class="tbl-wrap">
+      <table class="doc-table">
+        <thead><tr><th>命令</th><th>作用</th></tr></thead>
+        <tbody>
+          <tr><td><code>/init</code></td><td>生成项目规则文件 AGENTS.md</td></tr>
+          <tr><td><code>/status</code></td><td>显示当前会话配置</td></tr>
+          <tr><td><code>/permissions</code></td><td>选择 Codex 被允许做什么</td></tr>
+          <tr><td><code>/model</code></td><td>选择模型与推理强度</td></tr>
+          <tr><td><code>/review</code></td><td>启动独立评审智能体审查改动</td></tr>
+          <tr><td><code>/plan</code></td><td>复杂任务先让它给计划</td></tr>
+          <tr><td><code>/compact</code></td><td>长对话压缩重点</td></tr>
+          <tr><td><code>/quit</code></td><td>退出 Codex</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>推荐 CLI 使用流程：</p>
+    <pre class="code-block">/init → /permissions → /model → /plan → 输入任务 → /diff → /review → /status → /compact → /quit</pre>
+    <div class="tip-box">💡 需要脚本、CI 和机器可读自动化时用 <code>codex exec</code>：<code>codex exec "为 Dashboard 组件补 React Hooks 重构，并运行 npm test" --json</code>。通过 <code>--json</code> 与明确配置覆盖，可构建可重复的非交互工作流。</div>
+
+    <h4>三种核心能力（CLI）</h4>
+    <ul>
+      <li><strong>编码闭环</strong>：在同一会话讨论任务、检查计划、编辑代码、运行命令并评审最终 diff。</li>
+      <li><strong>Skills 与 Plugins</strong>：用 <code>/skills</code> 选择本地 skill，<code>/plugins</code> 浏览插件，只启用当前任务需要的能力。</li>
+      <li><strong>发布前评审</strong>：运行 <code>/review</code> 启动独立评审，结合仓库的 lint、类型检查、测试和构建完成验证。</li>
+    </ul>
+
+    <h4>危险命令与危险参数（看到先问）</h4>
+    <div class="tbl-wrap">
+      <table class="doc-table">
+        <thead><tr><th>命令 / 参数</th><th>为什么危险</th><th>新手建议</th></tr></thead>
+        <tbody>
+          <tr><td><code>--sandbox danger-full-access</code></td><td>放开文件和网络限制</td><td>不要用</td></tr>
+          <tr><td><code>--dangerously-bypass-approvals-and-sandbox</code></td><td>跳过审批和沙盒</td><td>不要用</td></tr>
+          <tr><td><code>--yolo</code></td><td>上面那个危险参数的别名</td><td>不要用</td></tr>
+          <tr><td><code>--ask-for-approval never</code></td><td>操作时不再问你</td><td>新手不要用</td></tr>
+          <tr><td><code>sudo</code></td><td>可能修改系统级内容</td><td>不懂不要允许</td></tr>
+          <tr><td><code>rm -rf</code></td><td>可能删除大量文件</td><td>高危</td></tr>
+          <tr><td><code>git reset --hard</code></td><td>可能丢失未保存改动</td><td>先确认</td></tr>
+          <tr><td><code>git clean -fd</code></td><td>可能删除未跟踪文件</td><td>先确认</td></tr>
+          <tr><td><code>curl xxx | sh</code></td><td>下载脚本并直接执行</td><td>高危</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>看到这些内容，先让 Codex 解释：</p>
+    <pre class="code-block">请解释这条命令的作用、风险，以及有没有更安全的替代方案。</pre>
+
+    <h3>4.3 Codex IDE Extension（编辑器插件）</h3>
+    <p>把 Codex 直接装进 VS Code / Cursor / Windsurf 的侧边栏里使用。</p>
+    <p><strong>安装步骤</strong>：打开编辑器 → 扩展市场 → 搜索 Codex → 安装 OpenAI 的 Codex 扩展 → 重启编辑器 → 侧边栏找到 Codex → 登录账号 → 打开项目文件夹开始使用。</p>
+    <p><strong>能做什么</strong>：读当前文件、读选中代码、直接改代码、运行命令、修复报错、生成文档、切换模型、调整推理、控制权限、委托云端。</p>
+    <p><strong>支持编辑器</strong>：VS Code、VS Code Insiders、Cursor、Windsurf、JetBrains 系列（IntelliJ / PyCharm / WebStorm / Rider）。新手优先推荐 VS Code 或 Cursor。</p>
+
+    <h3>4.4 Codex Web / Cloud（网页云端）</h3>
+    <p>在网页里使用，连接 GitHub 仓库，让 Codex 在云端环境读取代码、执行任务、修改文件，并生成可 review 的结果。</p>
+    <ul>
+      <li>入口：<code>chatgpt.com/codex</code></li>
+      <li>流程：登录 ChatGPT → 连接 GitHub → 选仓库 → 选分支 → 输入任务 → 等云端运行 → 看结果和 diff → 满意后创建 Pull Request（PR）</li>
+      <li><strong>小白建议</strong>：刚开始做本地练习用 Codex App；项目放到 GitHub 后，再学 Codex Web。</li>
+      <li>关键概念：<strong>Repository（仓库）= 放在 GitHub 上的项目文件夹；Branch（分支）= 代码的独立版本；PR = 把修改后的版本提交给你检查。</strong></li>
+    </ul>
+    <div class="os-note">⚠️ Codex Web 安全规则：不要一上来授权所有 GitHub 仓库；不要让 Codex 自动合并 PR；不要把 API Key、密码、token 写进任务；PR 里一定要看 diff；看不懂的改动不要合并。</div>
+
+    <!-- ===================== 第五章 ===================== -->
+    <h2 id="ch5">五、安全与权限（一定要看）</h2>
+
+    <h3>5.1 沙盒（Sandbox）= Codex 的安全围栏</h3>
+    <p>Codex App 不是普通聊天工具，它能读文件、改文件、运行命令，所以必须有一个"围栏"限制它能碰哪里、能不能联网、能不能改项目外的文件。</p>
+    <p>官方 sandbox 模式包括 <code>read-only</code>、<code>workspace-write</code>、<code>danger-full-access</code> 几类。对应关系：</p>
+    <div class="tbl-wrap">
+      <table class="doc-table">
+        <thead><tr><th>你看到的选项</th><th>和 Sandbox 的关系</th><th>建议</th></tr></thead>
+        <tbody>
+          <tr><td>请求批准</td><td>有沙盒限制，越界操作先问你</td><td>✅ 新手推荐</td></tr>
+          <tr><td>替我审批</td><td>系统帮你自动判断一部分审批</td><td>可用</td></tr>
+          <tr><td>完全访问权限</td><td>放开沙盒，可在电脑上执行任何操作</td><td>❌ 风险最高，别开</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tip-box">🛡️ 一句话：Sandbox 决定 Codex 能不能看文件、改文件、访问项目外目录、联网、运行命令。<strong>新手不要一开始开完全访问权限。</strong></div>
+
+    <h3>5.2 推荐的权限组合</h3>
+    <p>CLI 新手推荐：</p>
+    <pre class="code-block">codex --sandbox workspace-write --ask-for-approval on-request</pre>
+    <p>意思是：Codex 可以在当前项目里工作，但敏感操作要先问我。</p>
+    <ul>
+      <li><code>sandbox: workspace-write</code> = 允许在当前项目里工作</li>
+      <li><code>approval: on-request</code> = 敏感操作先问你</li>
+    </ul>
+    <div class="os-note">⚠️ 不要随便用：<code>danger-full-access</code>、<code>--yolo</code>、<code>--dangerously-bypass-approvals-and-sandbox</code>。</div>
+
+    <h3>5.3 API Key 保护</h3>
+    <ul>
+      <li>用 <code>.env</code> 文件存放密钥，且<strong>不要上传到 Git/GitHub</strong>（配合 <code>.gitignore</code>）。</li>
+      <li>不要把 API Key：写进代码、发别人、截图公开、上传 GitHub、放进 README、放进前端网页、提交 Git 仓库。</li>
+      <li>泄露立刻去 OpenAI Platform 删除或重新生成。</li>
+    </ul>
+
+    <h3>5.4 用 Git 兜底（最重要的一条安全习惯）</h3>
+    <p>没有 Git，Codex 改错了你很难回退；有了 Git，你可以随时检查和恢复。</p>
+    <pre class="code-block">git init
+git add .
+git commit -m "initial commit"
+# Codex 每次改完：
+git status      # 看哪些文件变了
+git diff        # 看具体变了什么
+# 不满意：git checkout / 让 Codex revert</pre>
+
+    <!-- ===================== 第六章 ===================== -->
+    <h2 id="ch6">六、模型、推理强度与额度</h2>
+    <div class="tip-box">💡 一句话：先选模型，再按任务挑推理强度。普通任务用默认模型 + 中推理；复杂 bug 用高推理；简单改文案用低推理。不要所有任务都开最高推理。</div>
+
+    <h3>6.1 推荐模型</h3>
+    <p>当前主力是 <code>gpt-5.6</code> 系列（Sol / Terra / Luna），上一代 <code>gpt-5.5</code> 仍可继续用。下表「不支持」列标出该模型当前<strong>无法运行在哪类任务</strong>上。</p>
+    <div class="tbl-wrap">
+      <table class="doc-table">
+        <thead><tr><th>模型</th><th>定位</th><th>不支持</th></tr></thead>
+        <tbody>
+          <tr><td><strong>gpt-5.6-sol</strong></td><td>旗舰，复杂编码 / Computer Use / 研究 / 网安最强</td><td>Codex 云端</td></tr>
+          <tr><td><strong>gpt-5.6-terra</strong></td><td>均衡日常，低成本媲美 GPT-5.5</td><td>Codex 云端</td></tr>
+          <tr><td><strong>gpt-5.6-luna</strong></td><td>快速经济，适合边界清晰、可重复工作</td><td>Codex 云端</td></tr>
+          <tr><td><strong>gpt-5.5</strong></td><td>上一代前沿，复杂编码 / 知识工作 / 研究</td><td>—</td></tr>
+          <tr><td><strong>gpt-5.3-codex-spark</strong></td><td>仅文本研究预览，近实时编码迭代（Pro 可用）</td><td>Web / 云端 / Credits / API</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>默认 <strong>Power</strong> 设置使用 <code>gpt-5.6-sol</code> + 中等推理强度；需要更深入推理转向 <strong>Powerful</strong>；想更快更省转向 <strong>Efficient</strong>；选 <code>gpt-5.6-luna</code> 或自选模型/强度请打开 <strong>Advanced</strong>。</p>
+
+    <h3>6.2 怎么选 Sol / Terra / Luna</h3>
+    <ul>
+      <li><strong>Sol</strong>：复杂、开放式工作。模糊、困难或高价值任务，需要分析、判断或打磨。</li>
+      <li><strong>Terra</strong>：务实通用。过去交给 GPT-5.5 的日常工作，可优先从 Terra 开始。</li>
+      <li><strong>Luna</strong>：清晰、可重复。提取、分类、转换、结构化摘要等高吞吐任务。</li>
+    </ul>
+    <div class="tip-box">🤔 不确定选哪个？先选 <strong>Sol</strong>。它最全面，代价只是稍慢稍贵；等熟悉后再按任务降本。</div>
+
+    <h3>6.3 App 的 Power 模式与模型对应</h3>
+    <p>桌面 App 把"模型 + 推理强度"打包成几个易懂档位，不用手动调参：</p>
+    <div class="tbl-wrap">
+      <table class="doc-table">
+        <thead><tr><th>模式</th><th>默认模型</th><th>推理强度</th><th>适合</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Power</strong></td><td>gpt-5.6-sol</td><td>中</td><td>默认档，大多数任务</td></tr>
+          <tr><td><strong>Powerful</strong></td><td>gpt-5.6-sol</td><td>高</td><td>需要更深入规划 / 分析</td></tr>
+          <tr><td><strong>Efficient</strong></td><td>gpt-5.6-terra / luna</td><td>低~中</td><td>更快更省的日常活</td></tr>
+          <tr><td><strong>Advanced</strong></td><td>自选</td><td>自选</td><td>指定具体模型或强度</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>6.4 选择推理强度</h3>
+    <p>优先用能产出所需结果的最低推理强度；只有需要时再提高。强度越高越慢、越费额度。</p>
+    <div class="tbl-wrap">
+      <table class="doc-table">
+        <thead><tr><th>强度</th><th>适用</th></tr></thead>
+        <tbody>
+          <tr><td>Light / Low</td><td>快速且范围明确的任务</td></tr>
+          <tr><td>Medium</td><td>速度与深度平衡，需一定规划</td></tr>
+          <tr><td>High / Extra High</td><td>多步骤、多来源、多权衡的困难任务</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul>
+      <li><strong>Max</strong>：给所选模型更多时间深入推理，适合最困难且深度优先的问题。</li>
+      <li><strong>Ultra</strong>：用子智能体并行处理可拆分的复杂任务；大多数任务并不需要。</li>
+    </ul>
+    <div class="tip-box">💰 省额度建议：小任务不开最高推理；不要一次让 Codex 扫整个项目；不要反复让它大范围重构；能指定文件就指定文件；复杂任务先 <code>/plan</code> 再修改。</div>
+
+    <h3>6.5 配置默认本地模型</h3>
+    <p>桌面 App、CLI 与 IDE 扩展共用同一个 <code>config.toml</code>。指定模型：</p>
+    <pre class="code-block">model = "gpt-5.6"</pre>
+    <p>未指定时使用推荐模型。云端任务目前无法更改默认模型。</p>
+
+    <h3>6.6 套餐与额度</h3>
+    <p>Codex 已包含在你的 ChatGPT Free / Go / Plus / Pro / Business / Edu / Enterprise 套餐中，两者共享使用量。额度与功能可用性取决于计划、地区与工作区设置。</p>
+    <div class="tbl-wrap">
+      <table class="doc-table">
+        <thead><tr><th>套餐</th><th>价格</th><th>Codex 能力要点</th></tr></thead>
+        <tbody>
+          <tr><td>Free</td><td>$0 / 月</td><td>简短编码任务体验，额度与功能随账号/地区/推出阶段变化</td></tr>
+          <tr><td>Go</td><td>$8 / 月</td><td>轻量编码任务</td></tr>
+          <tr><td>Plus</td><td>$20 / 月</td><td>Web / CLI / IDE / iOS 中使用 Codex；GPT-5.6 系列（Sol / Terra / Luna）；可用 ChatGPT credits 扩展</td></tr>
+          <tr><td>Pro</td><td>$100 / 月起</td><td>可用 GPT-5.3-Codex-Spark（研究预览）；用量可达 Plus 的 5 倍或 20 倍</td></tr>
+          <tr><td>Business</td><td>$20–25 / 用户 / 月</td><td>安全专用工作区，SAML SSO、MFA 等基础管理控制</td></tr>
+          <tr><td>Enterprise / Edu</td><td>联系销售</td><td>SCIM、EKM、RBAC、审计日志等企业级安全</td></tr>
+          <tr><td>API key</td><td>按 token 计费</td><td>CLI / SDK / IDE 中使用；不含 GitHub 评审、Slack 等云端功能</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>使用限制 / 额度</h4>
+    <ul>
+      <li>能发多少条 Codex 消息，取决于模型、任务规模复杂度，以及任务在本地还是云端运行。</li>
+      <li>本地消息与云端任务共享一个<strong>五小时窗口</strong>，可能还有额外每周限制。</li>
+      <li>进行中的会话轮次若达到限制，在公平使用限制内智能体仍可完成该轮工作。</li>
+      <li>Plus / Pro 用户达到限制后可购买额外 credits，无需升级计划。</li>
+    </ul>
+
+    <h4>本地消息额度估算（每 5 小时窗口）</h4>
+    <div class="tbl-wrap">
+      <table class="doc-table">
+        <thead><tr><th>模型</th><th>Plus / Business</th><th>Pro 5x</th><th>Pro 20x</th><th>API key</th></tr></thead>
+        <tbody>
+          <tr><td>GPT-5.6 Sol</td><td>15–90</td><td>75–450</td><td>300–1800</td><td>按用量</td></tr>
+          <tr><td>GPT-5.6 Terra</td><td>20–110</td><td>100–550</td><td>400–2200</td><td>按用量</td></tr>
+          <tr><td>GPT-5.6 Luna</td><td>50–280</td><td>250–1400</td><td>1000–5600</td><td>按用量</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>Credits 费率（示例，每百万 token）</h4>
+    <div class="tbl-wrap">
+      <table class="doc-table">
+        <thead><tr><th>模型</th><th>输入 token</th><th>缓存输入</th><th>输出 token</th></tr></thead>
+        <tbody>
+          <tr><td>GPT-5.6 Sol</td><td>125</td><td>12.5</td><td>750</td></tr>
+          <tr><td>GPT-5.6 Terra</td><td>62.5</td><td>6.25</td><td>375</td></tr>
+          <tr><td>GPT-5.6 Luna</td><td>25</td><td>2.5</td><td>150</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>功能可用性差异（节选）</h4>
+    <div class="tbl-wrap">
+      <table class="doc-table">
+        <thead><tr><th>功能</th><th>Plus</th><th>Pro</th><th>Business</th><th>Enterprise/Edu</th><th>API key</th></tr></thead>
+        <tbody>
+          <tr><td>Codex 云端</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>❌</td></tr>
+          <tr><td>Web 中的 Work</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>❌</td></tr>
+          <tr><td>桌面 App（本地任务）</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td></tr>
+          <tr><td>CLI / IDE 扩展</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td></tr>
+          <tr><td>Codex-Spark 研究预览</td><td>❌</td><td>✅</td><td>❌</td><td>❌</td><td>❌</td></tr>
+          <tr><td>GitHub 代码评审 / Slack</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>❌</td></tr>
+          <tr><td>SAML SSO / MFA</td><td>❌</td><td>❌</td><td>✅</td><td>✅</td><td>❌</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tip-box">💡 功能可能受计划、地区、账号、工作区策略和推出阶段影响。完整费率与功能矩阵见 <a href="/docs-pricing.html">定价与额度</a> 页，并以账号中显示的状态为准。</div>
+    <div class="os-note">⚠️ 已弃用：通过 ChatGPT 登录时，<code>gpt-5.2</code> 与 <code>gpt-5.3-codex</code> 已弃用，请更新到最新模型。某些对登录方式弃用的模型仍可通过 API key 使用。</div>
+
+    <!-- ===================== 第七章 ===================== -->
+    <h2 id="ch7">七、核心功能详解</h2>
+
+    <h3>7.1 自动化</h3>
+    <p>Codex 自动化 = 让 Codex 不只是"听你指挥"，而是能按规则定期帮你巡查项目、发现问题、处理问题。就像给项目请了一个"AI 值班工程师"：平时不打扰你，有问题来提醒，简单问题先尝试修，最后让你审核决定。</p>
+    <p>示例：让 Codex 每周复盘近期会话记录，沉淀成可复用的工作流档案（注意：不要复现原始日志、隐私内容、密钥、长对话原文）。</p>
+
+    <h3>7.2 插件 / Skill / MCP —— 最容易混淆的三个概念</h3>
+    <p>记住一张总表：</p>
+    <div class="tbl-wrap">
+      <table class="doc-table">
+        <thead><tr><th>对比</th><th>插件 Plugin</th><th>Skill</th><th>MCP</th></tr></thead>
+        <tbody>
+          <tr><td>一句话</td><td>能力安装包</td><td>一套固定工作方法</td><td>连接外部工具的标准接口</td></tr>
+          <tr><td>解决什么</td><td>安装、打包、分发能力</td><td>同类任务"怎么做"</td><td>"连接什么工具或数据"</td></tr>
+          <tr><td>范围</td><td>最大，可打包 Skill、MCP</td><td>较小，单类任务流程</td><td>单个外部工具或数据源</td></tr>
+          <tr><td>类比</td><td>工具箱</td><td>工具箱里的说明书</td><td>给工具箱接电的插座</td></tr>
+          <tr><td>谁来用</td><td>普通用户一键安装</td><td>普通用户也能用</td><td>更偏开发者和团队配置</td></tr>
+          <tr><td>举例</td><td>GitHub 插件、Figma 插件</td><td>README Skill、代码 Review Skill</td><td>数据库 MCP、文档 MCP</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tip-box">💡 一句话记住：<strong>插件可以把 Skill 和 MCP 打包成更容易安装的能力包；Skill 管"怎么做"，MCP 管"连什么工具"。</strong> 需求判断：<strong>"怎么做"的问题用 Skill，"连接什么工具"的问题用 MCP。</strong></div>
+
+    <h3>7.3 Skill（固定工作方法）</h3>
+    <p>如果你经常让 Codex 做同一类任务（写 README、做代码 Review、生成网页、整理文档），就可以把这套流程做成 Skill。</p>
+    <p>当请求与 skill 用途匹配时，ChatGPT 可自行选择该 skill；也可从输入框显式选择。ChatGPT 支持 <code>@</code> 提及，Codex 支持用 <code>$</code> 提及 skills。</p>
+    <p><strong>最简单的 SKILL.md 结构</strong>：</p>
+    <pre class="code-block"># Skill 名称
+## 适用场景
+## 工作目标
+## 工作流程
+## 输出格式
+## 注意事项</pre>
+    <p><strong>怎么用</strong>：</p>
+    <ul>
+      <li>用已有 Skill：在 Codex CLI 输入 <code>/skills</code>，或直接用 <code>$readme-skill</code> 这样的名字调用。</li>
+      <li>用 <code>$skill-creator</code> 创建：告诉它你想创建什么 Skill、触发场景、工作流程、输出格式、限制，它会帮你生成 SKILL.md。</li>
+      <li>手动创建：在项目 <code>.agents/skills/技能名/SKILL.md</code> 写文件。</li>
+    </ul>
+    <p><strong>放置位置</strong>：</p>
+    <ul>
+      <li>项目里的 <code>.agents/skills</code> → 只给当前项目用</li>
+      <li>用户级 Skill 目录 → 多个项目通用</li>
+      <li>团队 / 管理员配置 → 团队共享</li>
+      <li>插件里 → 打包分发给别人安装</li>
+    </ul>
+    <h4>创建 skills（四步）</h4>
+    <ol>
+      <li><strong>选择一项聚焦任务。</strong>记录你通常会提供的文件、链接或笔记，以及完成结果应达到的样子。</li>
+      <li><strong>向 ChatGPT 描述工作流。</strong>新建聊天，以 "Build me a skill…" 开始，说明目标、执行步骤、预期格式，以及始终包含或避免的内容，可附模板或优质示例。</li>
+      <li><strong>评审并试用草稿。</strong>检查指令，用真实请求测试；若遗漏步骤或偏离格式就继续调整。</li>
+      <li><strong>安装并复用。</strong>启用后 ChatGPT 可在相关请求中使用该 skill，也可显式选择；工作区允许时还能分享给团队成员。</li>
+    </ol>
+    <div class="tip-box">💡 也可用 <strong>Record &amp; Replay</strong> 演示工作流并转成可复用 skill；要打包分发自己的组合包则创建 plugin。把"问补做"里的高频办公流程沉淀成 skill，下次 <code>$</code> 一提即可复用。</div>
+
+    <h3>7.4 插件（能力包）</h3>
+    <p>plugins 让可复用能力更容易安装和共享，可把 skills 与 GitHub / Google Drive / Slack 等服务的 app 组合，也可包含提供额外工具与上下文的 MCP server。安装后可直接描述任务，或输入 <code>@</code> 选择具体 plugin 或其中的 skill。</p>
+    <p>在 Codex App 里：打开 App → 搜索/浏览插件 → 点开详情 → 点 Add to Codex → 新开一个 thread 使用。</p>
+    <p>在 Codex CLI 里：启动 <code>codex</code> → 输入 <code>/plugins</code> → 搜索、Install、Uninstall、Space（启停）。</p>
+    <p>常见能力方向：Chrome（操作浏览器）、GitHub（仓库协作）、Computer Use（操作电脑）、Build Web Apps（一句话生成网页）、Figma（设计稿转代码）、Documents / Presentations / Spreadsheets（办公交付）、HyperFrames / Remotion（视频生成）。</p>
+
+    <h3>7.5 MCP（连接外部工具的接口）</h3>
+    <p>MCP 让 Codex 连接更多外部工具、数据源或服务（文档 MCP、数据库 MCP、GitHub MCP、Figma MCP、Notion MCP、浏览器 MCP 等）。</p>
+    <p>CLI 常用命令：</p>
+    <pre class="code-block">codex mcp list                       # 查看已配置
+codex mcp add context7 -- npx -y @upstash/context7-mcp   # 添加
+codex mcp remove context7            # 删除
+/mcp                                 # 会话内查看可用工具</pre>
+    <p>配置写在 <code>~/.codex/config.toml</code>。新手建议先用于不需要复杂授权的文档类 MCP。</p>
+
+    <h3>7.6 记忆系统（AGENTS.md）</h3>
+    <p>让 Codex 记住长期有用的信息。<strong>AGENTS.md 是写给 Codex 看的项目规则说明书。</strong></p>
+    <div class="tbl-wrap">
+      <table class="doc-table">
+        <thead><tr><th>文件</th><th>主要读者</th><th>作用</th></tr></thead>
+        <tbody>
+          <tr><td>README.md</td><td>人</td><td>告诉人项目是什么、怎么装、怎么用</td></tr>
+          <tr><td>AGENTS.md</td><td>Codex / AI Agent</td><td>告诉 AI 在这个项目里应该怎么工作</td></tr>
+          <tr><td>.gitignore</td><td>Git</td><td>告诉 Git 哪些文件不要上传</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>放在哪里</strong>：</p>
+    <ul>
+      <li>项目根目录 <code>AGENTS.md</code> → 整个项目的总规则</li>
+      <li>子目录里的 <code>AGENTS.md</code> → 某个模块的专属规则</li>
+      <li>用户级 <code>~/.codex/AGENTS.md</code> → 你所有项目的个人通用规则</li>
+    </ul>
+    <p>可以在 Codex App 设置里找到"个性化 / 指令"，输入个人通用偏好（例如：<strong>禁止批量删除文件或目录</strong>，需要删除时一次只删一个明确路径的文件）。</p>
+    <p>一个前端项目 AGENTS.md 模板要点：写清技术栈、常用命令（install/dev/build）、项目结构、代码规范、UI 规则、禁止事项（不改 .env、不输出密钥、不删核心功能、不随便加依赖）、完成任务后输出"改了哪些文件 / 为什么 / 是否要 build / 提醒检查 diff"。</p>
+
+    <h3>7.7 代码管理（Git 与 GitHub）</h3>
+    <div class="tbl-wrap">
+      <table class="doc-table">
+        <thead><tr><th>概念</th><th>简单来说</th><th>作用</th></tr></thead>
+        <tbody>
+          <tr><td>Repository</td><td>一个代码仓库</td><td>存放整个项目</td></tr>
+          <tr><td>Commit</td><td>一次代码存档</td><td>记录这次改了什么</td></tr>
+          <tr><td>Branch</td><td>分支</td><td>不影响主线的情况下改代码</td></tr>
+          <tr><td>Diff</td><td>改动对比</td><td>看新增、删除、修改了什么</td></tr>
+          <tr><td>Stage</td><td>暂存区</td><td>准备把哪些改动保存进 commit</td></tr>
+          <tr><td>Merge</td><td>合并</td><td>把一个分支的改动合到另一个</td></tr>
+          <tr><td>Conflict</td><td>冲突</td><td>两边改了同一处，需手动选择</td></tr>
+          <tr><td>Push / Pull</td><td>推送 / 拉取</td><td>上传到 GitHub / 同步最新代码</td></tr>
+          <tr><td>Clone</td><td>克隆</td><td>从 GitHub 下载项目到本地</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>Git Worktree</strong>：给同一个 Git 项目额外开一个独立工作副本（像草稿本），效果满意后再合并回正式项目。适合让 Codex 大胆改代码、同时做多个任务、比较大方案 A/B/C、降低污染主项目的风险。</p>
+    <p>在 Codex 中使用 Git 的标准流程：</p>
+    <pre class="code-block">初始化 Git → 写好 .gitignore → 先 commit 一次 → 新建分支 → 让 Codex 修改 → 查看 diff →
+运行项目/构建 → 满意后 commit → push 到 GitHub → 创建 PR</pre>
+
+    <h3>7.8 云端运行（Cloud）</h3>
+    <div class="tbl-wrap">
+      <table class="doc-table">
+        <thead><tr><th>模式</th><th>运行位置</th><th>简单来说</th></tr></thead>
+        <tbody>
+          <tr><td>Local</td><td>你的电脑本地项目</td><td>Codex 直接改你电脑里的代码</td></tr>
+          <tr><td>Worktree</td><td>你的电脑本地副本</td><td>Codex 在安全副本里改代码</td></tr>
+          <tr><td>Cloud</td><td>OpenAI 云端环境</td><td>Codex 在云端拉取 GitHub 仓库并处理任务</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>云端运行适合：你不方便一直开着本地电脑时继续处理；适合修 bug、改功能、写文档、代码 review、处理 issue。不适合：本地私密文件、没上传 GitHub 的项目、高风险生产操作。</p>
+    <p>更多 Skill 与 Plugin 细节见 <a href="/docs-skills.html">技能与插件</a> 页；CLI 命令见 <a href="/docs-cli.html">Codex CLI 使用指南</a>。</p>
+
+    <!-- ===================== 第八章 ===================== -->
+    <h2 id="ch8">八、标准工作流：六步法</h2>
+    <p>很多人刚开始用 Codex，会直接一句话丢给它"帮我做个网站 / 改这个功能"。这样不是不行，但容易出问题：AI 改得很快，你却不知道它到底改了什么，也不敢放心交付。</p>
+    <p>真正稳定的方式，是让需求经过 <strong>"理解 → 计划 → 修改 → 验证 → 检查 → 验收"</strong> 这几步。</p>
+
+    <h3>标准六步</h3>
+    <div class="tbl-wrap">
+      <table class="doc-table">
+        <thead><tr><th>步骤</th><th>名称</th><th>目的</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>需求拆解</td><td>先让 Codex 知道项目是什么，避免不了解结构就乱改</td></tr>
+          <tr><td>2</td><td>制定计划</td><td>先列要做什么，确认后再动手，避免一步改太多</td></tr>
+          <tr><td>3</td><td>小步实现</td><td>一次只改一小块，降低出错概率，方便回滚</td></tr>
+          <tr><td>4</td><td>测试</td><td>改完运行检查并手动验证</td></tr>
+          <tr><td>5</td><td>代码审查</td><td>看 diff，检查改得对不对、有没有风险</td></tr>
+          <tr><td>6</td><td>提交与复盘</td><td>提交代码并沉淀经验</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>第一步：需求拆解</h3>
+    <p>别只说"优化首页"。先把需求拆成关键问题：</p>
+    <ul>
+      <li><strong>背景是什么</strong>：项目处于什么阶段、遇到什么情况、为什么现在要改、属于什么类型（UI / Bug / 新功能 / 重构）。</li>
+      <li><strong>要解决什么具体问题</strong>：把"优化首页"改成"优化首页首屏标题、副标题和 CTA 按钮"。</li>
+      <li><strong>哪些文件可能相关</strong>：提前告诉 Codex（如 <code>app/page.tsx</code>、<code>components/Hero.tsx</code>）。</li>
+      <li><strong>哪些功能不能动</strong>：登录逻辑、接口地址、数据结构、路由结构、已有组件、依赖版本。</li>
+      <li><strong>什么结果算完成</strong>：UI 优化 / Bug 修复 / 新功能 / 性能优化 各自的完成标准。</li>
+      <li><strong>需要哪些测试</strong>：页面预览、控制台检查、构建测试、单元测试、手动流程、移动端。</li>
+      <li><strong>有哪些风险</strong>：影响范围过大、样式污染、依赖风险、逻辑风险、数据风险、兼容风险。</li>
+    </ul>
+
+    <h3>第二步：让 Codex 制定计划</h3>
+    <p>先不要写代码。让 Codex 先输出计划，你确认后再执行：</p>
+    <pre class="code-block">先不要写代码，也不要修改任何文件。
+请先根据当前需求和项目结构，制定一个修改计划。等我确认后，再开始执行。</pre>
+    <p>（也可以在 App / CLI 里用 <code>/plan</code> 进入计划模式。）</p>
+
+    <h3>第三步：小步实现</h3>
+    <p><strong>一次只改一个功能点。</strong> 比如优化首页拆成：①只优化首屏标题副标题 ②只调整 CTA 按钮 ③只优化移动端布局 ④只补充卖点卡片 ⑤只处理最终样式细节。</p>
+    <p>明确限制：</p>
+    <pre class="code-block">本次只实现当前功能点。
+不要顺手重构无关代码。
+不要修改命名、目录结构、依赖版本和全局配置。
+如果遇到不确定，请先停下来问我，不要自行决定。</pre>
+
+    <h3>第四步：测试</h3>
+    <p>不是相信 Codex 说"完成"，而是用结果证明它真的完成。按顺序：</p>
+    <ol>
+      <li><strong>单元测试</strong>：<code>npm test</code> / <code>pnpm test</code></li>
+      <li><strong>类型检查</strong>：<code>npm run typecheck</code> / <code>tsc --noEmit</code></li>
+      <li><strong>lint</strong>：<code>npm run lint</code></li>
+      <li><strong>构建</strong>：<code>npm run build</code></li>
+      <li><strong>手动测试</strong>：UI、表单、登录、支付、上传必须手动点一遍</li>
+      <li><strong>浏览器测试</strong>：看页面显示、Console 报错、Network、移动端</li>
+      <li><strong>回归测试</strong>：不只测新功能，还要测旧功能有没有被改坏</li>
+    </ol>
+
+    <h3>第五步：代码审查</h3>
+    <p>两轮审查：<strong>Codex 自审 + 人工审查</strong>。最终交付的人是你，不是 Codex。重点盯 diff 的四类高风险：</p>
+    <ul>
+      <li><strong>边界条件</strong>：空数据、接口失败、未登录、权限不足、移动端尺寸、重复点击</li>
+      <li><strong>安全问题</strong>：是否暴露密钥/token、权限判断是否缺失、输入是否校验</li>
+      <li><strong>是否误删</strong>：看似没用、实际有用的代码被删（旧组件、fallback、配置项）</li>
+      <li><strong>业务逻辑</strong>：代码能跑但逻辑错（跳错页、价格算错、越权）</li>
+    </ul>
+    <div class="tip-box">⚠️ 涉及登录、支付、权限、数据库、鉴权等重要代码，建议用第二个模型做交叉审查（一个写、一个挑错），但它的建议同样不能全盘接受。</div>
+
+    <h3>第六步：提交与复盘</h3>
+    <p>交付不是结束，复盘才是下一次效率提升的开始。</p>
+    <ul>
+      <li><strong>生成 commit</strong>：用 conventional commit 格式（<code>feat:</code> / <code>fix:</code> / <code>style:</code> / <code>refactor:</code> / <code>docs:</code>），说明改了什么、为什么、影响哪里、是否通过测试。</li>
+      <li><strong>写 PR</strong>：说明本次修改、原因、涉及文件、测试结果、风险、需要 reviewer 重点看的地方。</li>
+      <li><strong>记录问题</strong>：这次过程中遇到什么问题、原因、如何解决、下次如何避免。</li>
+      <li><strong>沉淀 Prompt</strong>：好用的提示词（如"不要顺手重构无关代码"）记下来，以后作为固定规则。</li>
+      <li><strong>更新 AGENTS.md</strong>：以后每次都要遵守的规则，写进项目级 AGENTS.md。</li>
+    </ul>
+
+    <!-- ===================== 第九章 ===================== -->
+    <h2 id="ch9">九、实战案例库</h2>
+    <p>以下案例来自《Codex 橙皮书》，均以"宠物零零食"项目演示，核心流程一致，供你照搬。</p>
+
+    <h3>案例一：制作宠物零零食前端页面网站</h3>
+    <ol>
+      <li>本地创建文件夹 <code>Pet treats</code>，选择该文件夹。</li>
+      <li>开启计划模式，生成初步项目计划，确认后执行。</li>
+      <li>打开 <code>index.html</code> 预览，用注释功能在页面做细节修改。</li>
+      <li>创建 Git 仓库管理代码。</li>
+      <li>新增"月销量 / 热销榜"等功能。</li>
+      <li>检查没问题后 push 代码，上传到 GitHub 仓库。</li>
+      <li>通过 <strong>GitHub Pages</strong> 发布（Settings → Pages → 保存，等几分钟得到链接）。</li>
+    </ol>
+    <div class="tip-box">📄 GitHub Pages 适合托管静态网站（HTML/CSS/JS/静态资源），不适合需要后端、数据库或敏感交易的逻辑。</div>
+
+    <h3>案例二：给网站增加功能和优化页面</h3>
+    <ul>
+      <li>新建用户登录注册页面（购买需保存地址信息）。</li>
+      <li>创建宠物分类并在分类下做食品分类（先用计划模式确认 AI 理解需求）。</li>
+      <li>用注释功能优化细节；加入购物车后点击购买提示确认地址；提交 Git 保存。</li>
+    </ul>
+
+    <h3>案例三：制作管理后台</h3>
+    <ul>
+      <li>先使用计划模式 → 检查效果 → 提交 Git 保存代码。</li>
+    </ul>
+
+    <h3>案例四：制作品牌招商 PPT</h3>
+    <ul>
+      <li>安装 PPT Skill（把 GitHub 上对应 Skill 地址发给 Codex 让它安装）。</li>
+      <li>用 <code>/</code> 选择对应 Skill，生成完整招商 PPT，下载查看。</li>
+    </ul>
+
+    <h3>案例五：制作宣传视频</h3>
+    <ul>
+      <li>安装视频插件（如 HyperFrames）。</li>
+      <li>计划生成视频 → 效果预览 → 得到成品宣传视频。</li>
+    </ul>
+
+    <!-- ===================== 第十章 ===================== -->
+    <h2 id="ch10">十、附录</h2>
+
+    <h3>10.1 常见问题排查</h3>
+    <p><strong>安装类</strong></p>
+    <ul>
+      <li><code>codex --version</code> 没输出 → 没装好，重新安装</li>
+      <li><code>command not found</code> → 命令没加入 PATH，重开终端或重装</li>
+      <li>Windows 安装后找不到命令 → PowerShell 没刷新环境变量，关闭重开</li>
+    </ul>
+    <p><strong>登录类</strong></p>
+    <ul>
+      <li>不知道有没有登录 → <code>codex login status</code></li>
+      <li>浏览器没自动打开 → <code>codex login --device-auth</code></li>
+      <li>API Key 登录失败 → 检查 <code>OPENAI_API_KEY</code> 环境变量</li>
+    </ul>
+    <p><strong>项目目录类</strong></p>
+    <ul>
+      <li>Codex 看不到项目文件 → 先 <code>cd 项目目录</code></li>
+      <li>Codex 读错文件 → 退出后进入正确目录重启</li>
+      <li>一句话：<strong>你在哪个目录运行 <code>codex</code>，它就默认把那个目录当项目。</strong></li>
+    </ul>
+    <p><strong>权限和沙盒类</strong></p>
+    <ul>
+      <li>提示需要批准 → 看懂后再允许</li>
+      <li>不能联网 → 沙盒限制，需要时手动批准</li>
+      <li>推荐设置：<code>sandbox: workspace-write</code> + <code>approval: on-request</code></li>
+    </ul>
+    <p><strong>命令运行类</strong></p>
+    <ul>
+      <li><code>npm run dev</code> 失败 → 先看 <code>package.json</code></li>
+      <li>命令卡住 → 用 <code>/ps</code> 查看后台任务，<code>/stop</code> 停止</li>
+    </ul>
+    <p><strong>Diff 和改动类</strong></p>
+    <ul>
+      <li>不知道改了什么 → 输入 <code>/diff</code></li>
+      <li>改动太多 → 要求最小改动</li>
+      <li>删了重要代码 → 用 Git 恢复或让它 revert</li>
+    </ul>
+    <p><strong>通用排查流程</strong>：</p>
+    <pre class="code-block">codex --version → codex login status → pwd/cd 确认目录 → git status →
+codex doctor → /permissions → /diff → /ps → /stop → /compact</pre>
+
+    <h3>10.2 第三方模型接入（CC Switch + DeepSeek，非官方）</h3>
+    <div class="os-note">⚠️ 这类方式不属于 OpenAI 官方功能，兼容性、稳定性、隐私和费用以第三方工具与模型服务商为准。重要项目建议先用测试仓库验证。</div>
+    <p><strong>CC Switch</strong> 是第三方开源桌面工具，用来统一管理不同 Agent 工具（Claude Code、Codex、Gemini CLI 等）的配置，核心用途：Provider 切换、MCP 统一管理、Skills 管理。</p>
+    <p>以接入 DeepSeek 为例：</p>
+    <ol>
+      <li>进入官网 <code>https://ccswitch.io/zh/</code> 下载安装。</li>
+      <li>在 DeepSeek 官网创建 API Key。</li>
+      <li>打开 CC Switch → 添加模型 → 粘贴 API Key。</li>
+      <li>开启本地路由映射（设置里将路由全部打开）→ 启用。</li>
+      <li>若 CC Switch 路由、模型服务和 Codex 侧配置都兼容，再打开 Codex 就可能通过这套非官方路由使用 DeepSeek 等第三方模型。</li>
+    </ol>
+
+    <h3>10.3 术语表</h3>
+    <div class="tbl-wrap">
+      <table class="doc-table">
+        <thead><tr><th>术语</th><th>意思</th></tr></thead>
+        <tbody>
+          <tr><td>Codex</td><td>OpenAI 的 AI 工程编程助手（Agent）</td></tr>
+          <tr><td>Thread</td><td>同一个项目里的一个任务对话</td></tr>
+          <tr><td>Diff</td><td>代码改动对比（绿=新增，红=删除）</td></tr>
+          <tr><td>Review Pane</td><td>检查 Codex 改了什么的地方</td></tr>
+          <tr><td>Sandbox（沙盒）</td><td>限制 Codex 能碰哪里的安全围栏</td></tr>
+          <tr><td>AGENTS.md</td><td>写给 Codex 看的项目规则说明书</td></tr>
+          <tr><td>Skill</td><td>一套固定工作方法（"怎么做"）</td></tr>
+          <tr><td>Plugin（插件）</td><td>可安装的能力包（可含 Skill / MCP）</td></tr>
+          <tr><td>MCP</td><td>连接外部工具的标准接口（"连什么"）</td></tr>
+          <tr><td>Worktree</td><td>Git 项目的独立工作副本（草稿本）</td></tr>
+          <tr><td>PR（Pull Request）</td><td>把修改提交给你检查的"修改申请"</td></tr>
+          <tr><td>conventional commit</td><td><code>feat:</code>/<code>fix:</code>/<code>style:</code> 等规范提交格式</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="tip-box">🌟 <strong>最后一句给小白的话</strong>：Codex 的强大不在于"一句话生成整个项目"，而在于你能用清晰的边界、小步的节奏、看完 diff 再接受的纪律，把它变成可靠的工程执行伙伴。先从一个 <code>Hello, Codex</code> 网页开始，再慢慢打开 Skill、自动化和云端能力。</div>
+
+    <div class="related">
+      <h3>相关</h3>
+      <ul>
+        <li><a href="/docs-models.html">模型与推理强度（专题）</a></li>
+        <li><a href="/docs-pricing.html">定价与额度（专题）</a></li>
+        <li><a href="/docs-cli.html">Codex CLI 使用指南</a></li>
+        <li><a href="/docs-skills.html">技能与插件</a></li>
+        <li><a href="/docs-quickstart.html">快速开始</a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand"><h4>Codex 中文文档站</h4><p>OpenAI Codex 中文教程与文档。</p></div>
+    <div class="footer-col"><h5>文档</h5><ul><li><a href="/docs.html">文档中心</a></li><li><a href="/docs-guide.html">小白指南</a></li><li><a href="/docs-models.html">模型</a></li></ul></div>
+    <div class="footer-col"><h5>上手</h5><ul><li><a href="/start.html">快速上手</a></li><li><a href="/start-10.html">CLI 安装</a></li></ul></div>
+    <div class="footer-col"><h5>实战</h5><ul><li><a href="/office.html">办公实战</a></li><li><a href="/office-05.html">造工具</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><p>© 2026 Codex 中文文档站 · 内容整理自官方文档与《Codex 橙皮书》。</p><p><a href="https://github.com/openai/codex" target="_blank" rel="noopener">OpenAI Codex</a></p></div>
+</footer>
+
+<script src="nav.js" defer></script>
+<script src="sidebar.js" defer></script>
+</body>
+</html>
