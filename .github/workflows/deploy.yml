@@ -56,4 +56,9 @@ jobs:
             rm -rf /var/www/codex/assets
             cp -r assets /var/www/codex/
 
-            echo "✅ Codex 站点已部署到 /var/www/codex"
+            # nginx 虚拟主机配置（幂等：首次放置并 reload，后续仅 reload）
+            mkdir -p /var/www/codex
+            cp nginx/codex.hermesai.top.conf /etc/nginx/conf.d/ 2>/dev/null || true
+            nginx -t && (systemctl reload nginx 2>/dev/null || nginx -s reload 2>/dev/null) || echo "⚠️  nginx reload 跳过（请手动确认配置）"
+
+            echo "✅ Codex 站点已部署到 /var/www/codex（含 nginx 虚拟主机）"
