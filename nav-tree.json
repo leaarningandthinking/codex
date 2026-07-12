@@ -1,112 +1,153 @@
 [
   {
-    "group": "快速上手",
+    "group": "小白指南",
     "items": [
       {
-        "label": "Codex 是什么",
-        "href": "/start-01.html",
-        "key": "start-01"
+        "label": "一、先搞懂 Codex 是什么",
+        "href": "/docs-guide.html#ch1",
+        "key": "ch1",
+        "children": [
+          { "label": "1.1 一句话理解", "href": "/docs-guide.html#sec-1-1" },
+          { "label": "1.2 它和别的 AI 工具有什么区别", "href": "/docs-guide.html#sec-1-2" },
+          { "label": "1.3 Codex 能做什么（适合的任务）", "href": "/docs-guide.html#sec-1-3" },
+          { "label": "1.4 什么时候不适合直接交给它", "href": "/docs-guide.html#sec-1-4" },
+          { "label": "1.5 四个使用入口", "href": "/docs-guide.html#sec-1-5" }
+        ]
       },
       {
-        "label": "桌面 App 下载与安装",
-        "href": "/start-02.html",
-        "key": "start-02"
+        "label": "二、安装前准备",
+        "href": "/docs-guide.html#ch2",
+        "key": "ch2",
+        "children": [
+          { "label": "2.1 账号准备（个人用户）", "href": "/docs-guide.html#sec-2-1" },
+          { "label": "2.2 系统准备", "href": "/docs-guide.html#sec-2-2" },
+          { "label": "2.3 软件工具准备", "href": "/docs-guide.html#sec-2-3" },
+          { "label": "2.4 项目目录准备（很重要）", "href": "/docs-guide.html#sec-2-4" },
+          { "label": "2.5 权限与安全准备（必看）", "href": "/docs-guide.html#sec-2-5" }
+        ]
       },
       {
-        "label": "用 Codex 完成第一个任务",
-        "href": "/start-06.html",
-        "key": "start-06"
+        "label": "三、选哪个入口：四种形态对比",
+        "href": "/docs-guide.html#ch3",
+        "key": "ch3"
       },
       {
-        "label": "任务设计",
-        "href": "/start-07.html",
-        "key": "start-07"
+        "label": "四、第一次上手",
+        "href": "/docs-guide.html#ch4",
+        "key": "ch4",
+        "children": [
+          { "label": "4.1 Codex App（新手最推荐）", "href": "/docs-guide.html#sec-4-1" },
+          { "label": "4.2 Codex CLI（命令行版）", "href": "/docs-guide.html#sec-4-2" },
+          { "label": "4.3 Codex IDE Extension（编辑器插件）", "href": "/docs-guide.html#sec-4-3" },
+          { "label": "4.4 Codex Web / Cloud（网页云端）", "href": "/docs-guide.html#sec-4-4" }
+        ]
       },
       {
-        "label": "安装 CLI",
-        "href": "/start-10.html",
-        "key": "start-10"
+        "label": "五、安全与权限（一定要看）",
+        "href": "/docs-guide.html#ch5",
+        "key": "ch5",
+        "children": [
+          { "label": "5.1 沙盒（Sandbox）= Codex 的安全围栏", "href": "/docs-guide.html#sec-5-1" },
+          { "label": "5.2 推荐的权限组合", "href": "/docs-guide.html#sec-5-2" },
+          { "label": "5.3 API Key 保护", "href": "/docs-guide.html#sec-5-3" },
+          { "label": "5.4 用 Git 兜底（最重要的一条安全习惯）", "href": "/docs-guide.html#sec-5-4" }
+        ]
       },
       {
-        "label": "快速上手总览",
-        "href": "/start.html",
-        "key": "start"
+        "label": "六、模型、推理强度与额度",
+        "href": "/docs-guide.html#ch6",
+        "key": "ch6",
+        "children": [
+          { "label": "6.1 推荐模型", "href": "/docs-guide.html#sec-6-1" },
+          { "label": "6.2 怎么选 Sol / Terra / Luna", "href": "/docs-guide.html#sec-6-2" },
+          { "label": "6.3 App 的 Power 模式与模型对应", "href": "/docs-guide.html#sec-6-3" },
+          { "label": "6.4 选择推理强度", "href": "/docs-guide.html#sec-6-4" },
+          { "label": "6.5 配置默认本地模型", "href": "/docs-guide.html#sec-6-5" },
+          { "label": "6.6 套餐与额度", "href": "/docs-guide.html#sec-6-6" }
+        ]
+      },
+      {
+        "label": "七、核心功能详解",
+        "href": "/docs-guide.html#ch7",
+        "key": "ch7",
+        "children": [
+          { "label": "7.1 自动化", "href": "/docs-guide.html#sec-7-1" },
+          { "label": "7.2 插件 / Skill / MCP — 最容易混淆的三个概念", "href": "/docs-guide.html#sec-7-2" },
+          { "label": "7.3 Skill（固定工作方法）", "href": "/docs-guide.html#sec-7-3" },
+          { "label": "7.4 插件（能力包）", "href": "/docs-guide.html#sec-7-4" },
+          { "label": "7.5 MCP（连接外部工具的接口）", "href": "/docs-guide.html#sec-7-5" },
+          { "label": "7.6 记忆系统（AGENTS.md）", "href": "/docs-guide.html#sec-7-6" },
+          { "label": "7.7 代码管理（Git 与 GitHub）", "href": "/docs-guide.html#sec-7-7" },
+          { "label": "7.8 云端运行（Cloud）", "href": "/docs-guide.html#sec-7-8" }
+        ]
+      },
+      {
+        "label": "八、标准工作流：六步法",
+        "href": "/docs-guide.html#ch8",
+        "key": "ch8",
+        "children": [
+          { "label": "标准六步", "href": "/docs-guide.html#sec-8-1" },
+          { "label": "第一步：需求拆解", "href": "/docs-guide.html#sec-8-2" },
+          { "label": "第二步：让 Codex 制定计划", "href": "/docs-guide.html#sec-8-3" },
+          { "label": "第三步：小步实现", "href": "/docs-guide.html#sec-8-4" },
+          { "label": "第四步：测试", "href": "/docs-guide.html#sec-8-5" },
+          { "label": "第五步：代码审查", "href": "/docs-guide.html#sec-8-6" },
+          { "label": "第六步：提交与复盘", "href": "/docs-guide.html#sec-8-7" }
+        ]
+      },
+      {
+        "label": "九、实战案例库",
+        "href": "/docs-guide.html#ch9",
+        "key": "ch9",
+        "children": [
+          { "label": "案例一：制作宠物零零食前端页面网站", "href": "/docs-guide.html#sec-9-1" },
+          { "label": "案例二：给网站增加功能和优化页面", "href": "/docs-guide.html#sec-9-2" },
+          { "label": "案例三：制作管理后台", "href": "/docs-guide.html#sec-9-3" },
+          { "label": "案例四：制作品牌招商 PPT", "href": "/docs-guide.html#sec-9-4" },
+          { "label": "案例五：制作宣传视频", "href": "/docs-guide.html#sec-9-5" }
+        ]
+      },
+      {
+        "label": "十、附录：排查、第三方模型、术语表",
+        "href": "/docs-guide.html#ch10",
+        "key": "ch10",
+        "children": [
+          { "label": "10.1 常见问题排查", "href": "/docs-guide.html#sec-10-1" },
+          { "label": "10.2 第三方模型接入（CC Switch + DeepSeek，非官方）", "href": "/docs-guide.html#sec-10-2" },
+          { "label": "10.3 术语表", "href": "/docs-guide.html#sec-10-3" }
+        ]
       }
     ]
   },
   {
-    "group": "文档中心",
+    "group": "快速上手",
     "items": [
-      {
-        "label": "小白指南（完整版）",
-        "href": "/docs-guide.html",
-        "key": "docs-guide"
-      },
-      {
-        "label": "文档中心",
-        "href": "/docs.html",
-        "key": "docs"
-      }
+      { "label": "Codex 是什么", "href": "/start-01.html", "key": "start-01" },
+      { "label": "桌面 App 下载与安装", "href": "/start-02.html", "key": "start-02" },
+      { "label": "用 Codex 完成第一个任务", "href": "/start-06.html", "key": "start-06" },
+      { "label": "任务设计", "href": "/start-07.html", "key": "start-07" },
+      { "label": "安装 CLI", "href": "/start-10.html", "key": "start-10" },
+      { "label": "快速上手总览", "href": "/start.html", "key": "start" }
     ]
   },
   {
     "group": "办公实战",
     "items": [
-      {
-        "label": "整理混乱文件夹",
-        "href": "/office-01.html",
-        "key": "office-01"
-      },
-      {
-        "label": "散装资料变方案",
-        "href": "/office-02.html",
-        "key": "office-02"
-      },
-      {
-        "label": "乱报名表变统计数据",
-        "href": "/office-03.html",
-        "key": "office-03"
-      },
-      {
-        "label": "一句想法变 PPT 初稿",
-        "href": "/office-04.html",
-        "key": "office-04"
-      },
-      {
-        "label": "CSV / Markdown 本地转换器",
-        "href": "/office-05.html",
-        "key": "office-05"
-      },
-      {
-        "label": "批量整理活动截图",
-        "href": "/office-06.html",
-        "key": "office-06"
-      },
-      {
-        "label": "会员积分讲得不生硬",
-        "href": "/office-07.html",
-        "key": "office-07"
-      },
-      {
-        "label": "直播回放拆成剪辑清单",
-        "href": "/office-08.html",
-        "key": "office-08"
-      },
-      {
-        "label": "办公实战 · 8 个真实场景",
-        "href": "/office.html",
-        "key": "office"
-      }
+      { "label": "整理混乱文件夹", "href": "/office-01.html", "key": "office-01" },
+      { "label": "散装资料变方案", "href": "/office-02.html", "key": "office-02" },
+      { "label": "乱报名表变统计数据", "href": "/office-03.html", "key": "office-03" },
+      { "label": "一句想法变 PPT 初稿", "href": "/office-04.html", "key": "office-04" },
+      { "label": "CSV / Markdown 本地转换器", "href": "/office-05.html", "key": "office-05" },
+      { "label": "批量整理活动截图", "href": "/office-06.html", "key": "office-06" },
+      { "label": "会员积分讲得不生硬", "href": "/office-07.html", "key": "office-07" },
+      { "label": "直播回放拆成剪辑清单", "href": "/office-08.html", "key": "office-08" },
+      { "label": "办公实战 · 8 个真实场景", "href": "/office.html", "key": "office" }
     ]
   },
   {
     "group": "其他",
     "items": [
-      {
-        "label": "首页",
-        "href": "/index.html",
-        "key": "index"
-      }
+      { "label": "首页", "href": "/index.html", "key": "index" }
     ]
   }
 ]

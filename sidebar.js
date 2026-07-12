@@ -51,6 +51,19 @@
   .sb-toc a { padding-left: 10px; border-left: 2px solid var(--border); border-radius: 0; font-size: 12.5px; }
   .sb-toc a.lvl-3 { padding-left: 22px; font-size: 12px; color: var(--muted); }
   .sb-toc a.active { border-left-color: var(--accent); color: var(--accent); font-weight: 600; }
+  /* nested tree support */
+  .sb-parent { display: flex; align-items: center; }
+  .sb-parent > a { flex: 1; min-width: 0; }
+  .sb-twisty {
+    flex: 0 0 20px; width: 20px; height: 20px; display: inline-flex; align-items: center; justify-content: center;
+    cursor: pointer; border-radius: 4px; font-size: 10px; color: var(--muted); line-height: 1;
+    user-select: none; transition: transform .15s, color .15s; margin-left: 2px;
+  }
+  .sb-twisty:hover { color: var(--text); background: var(--surface2); }
+  .sb-twisty.open { transform: rotate(90deg); }
+  .sb-children { list-style: none; margin: 0; padding: 0 0 0 16px; display: none; }
+  .sb-children.open { display: block; }
+  .sb-children a { font-size: 12.5px; padding: 4px 10px; }
   .sb-toggle { display: none; }
   @media (max-width: 1024px) {
     .codex-layout { display: block; padding: 0 20px; }
@@ -169,10 +182,45 @@
       ul.className = 'sb-tree';
       (g.items || []).forEach(it => {
         const li = document.createElement('li');
-        const a = document.createElement('a');
-        a.href = it.href; a.textContent = it.label;
-        if (it.key === curKey) a.className = 'active';
-        li.appendChild(a); ul.appendChild(li);
+        if (it.children && it.children.length) {
+          // chapter with sub-sections
+          const wrap = document.createElement('div');
+          wrap.className = 'sb-parent';
+          const a = document.createElement('a');
+          a.href = it.href; a.textContent = it.label;
+          if (it.key === curKey) a.className = 'active';
+          const tw = document.createElement('span');
+          tw.className = 'sb-twisty';
+          tw.textContent = '▶';
+          tw.title = '展开/折叠';
+          wrap.appendChild(a); wrap.appendChild(tw);
+          li.appendChild(wrap);
+          // child list
+          const sub = document.createElement('ul');
+          sub.className = 'sb-children';
+          it.children.forEach(ch => {
+            const sli = document.createElement('li');
+            const sa = document.createElement('a');
+            sa.href = ch.href; sa.textContent = ch.label;
+            if (ch.key === curKey) sa.className = 'active';
+            sli.appendChild(sa); sub.appendChild(sli);
+          });
+          li.appendChild(sub);
+          // toggle
+          tw.addEventListener('click', e => {
+            e.preventDefault(); e.stopPropagation();
+            const open = sub.classList.toggle('open');
+            tw.classList.toggle('open', open);
+            tw.textContent = open ? '▼' : '▶';
+          });
+        } else {
+          // flat item (no children)
+          const a = document.createElement('a');
+          a.href = it.href; a.textContent = it.label;
+          if (it.key === curKey) a.className = 'active';
+          li.appendChild(a);
+        }
+        ul.appendChild(li);
       });
       aside.appendChild(ul);
     });
