@@ -40,17 +40,14 @@
   .sb-result .r-snippet { font-size: 12px; color: var(--text2); margin-top: 2px; line-height: 1.5; }
   .sb-result mark { background: var(--accent-bg); color: var(--accent); padding: 0 2px; border-radius: 3px; }
   .sb-section-title { font-size: 11px; text-transform: uppercase; letter-spacing: .5px; color: var(--muted); font-weight: 700; margin: 16px 0 6px; }
-  .sb-tree, .sb-toc { list-style: none; margin: 0; padding: 0; }
-  .sb-tree li > a, .sb-toc a {
+  .sb-tree { list-style: none; margin: 0; padding: 0; }
+  .sb-tree li > a {
     display: block; padding: 6px 10px; border-radius: 8px; color: var(--text2);
     text-decoration: none; transition: background .15s, color .15s;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
-  .sb-tree li > a:hover, .sb-toc a:hover { background: var(--surface2); color: var(--text); }
+  .sb-tree li > a:hover { background: var(--surface2); color: var(--text); }
   .sb-tree li > a.active { background: var(--accent-bg); color: var(--accent); font-weight: 600; }
-  .sb-toc a { padding-left: 10px; border-left: 2px solid var(--border); border-radius: 0; font-size: 12.5px; }
-  .sb-toc a.lvl-3 { padding-left: 22px; font-size: 12px; color: var(--muted); }
-  .sb-toc a.active { border-left-color: var(--accent); color: var(--accent); font-weight: 600; }
   /* nested tree support */
   .sb-parent { display: flex; align-items: center; }
   .sb-parent > a { flex: 1; min-width: 0; }
@@ -226,41 +223,6 @@
     });
   }
 
-  function renderToc(aside) {
-    const body = document.querySelector('.post-body');
-    if (!body) return;
-    const heads = Array.from(body.querySelectorAll('h2, h3'));
-    if (heads.length < 2) return;
-    const title = document.createElement('div');
-    title.className = 'sb-section-title';
-    title.textContent = '本页目录';
-    aside.appendChild(title);
-    const ul = document.createElement('ul');
-    ul.className = 'sb-toc';
-    const observers = [];
-    heads.forEach((h, idx) => {
-      if (!h.id) h.id = 'toc-' + slugify(h.textContent) + '-' + idx;
-      const li = document.createElement('li');
-      const a = document.createElement('a');
-      a.href = '#' + h.id; a.textContent = h.textContent;
-      a.className = h.tagName === 'H3' ? 'lvl-3' : 'lvl-2';
-      li.appendChild(a); ul.appendChild(li);
-      observers.push({ a, h });
-    });
-    aside.appendChild(ul);
-    if (!('IntersectionObserver' in window)) return;
-    const io = new IntersectionObserver(entries => {
-      entries.forEach(en => {
-        if (en.isIntersecting) {
-          observers.forEach(o => o.a.classList.remove('active'));
-          const ob = observers.find(o => o.h === en.target);
-          if (ob) ob.a.classList.add('active');
-        }
-      });
-    }, { rootMargin: '-70px 0px -70% 0px', threshold: 0 });
-    heads.forEach(h => io.observe(h));
-  }
-
   function currentKey() {
     const file = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
     return file.replace(/\.html?$/, '') || 'index';
@@ -290,7 +252,6 @@
     const [tree, idx] = await Promise.all([loadJSON(TREE_URL), loadJSON(INDEX_URL)]);
     renderSearch(aside, idx);
     renderTree(aside, tree, currentKey());
-    renderToc(aside);
     setupMobile(aside);
   }
 

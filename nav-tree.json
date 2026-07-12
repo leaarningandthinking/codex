@@ -120,17 +120,6 @@
     ]
   },
   {
-    "group": "快速上手",
-    "items": [
-      { "label": "Codex 是什么", "href": "/start-01.html", "key": "start-01" },
-      { "label": "桌面 App 下载与安装", "href": "/start-02.html", "key": "start-02" },
-      { "label": "用 Codex 完成第一个任务", "href": "/start-06.html", "key": "start-06" },
-      { "label": "任务设计", "href": "/start-07.html", "key": "start-07" },
-      { "label": "安装 CLI", "href": "/start-10.html", "key": "start-10" },
-      { "label": "快速上手总览", "href": "/start.html", "key": "start" }
-    ]
-  },
-  {
     "group": "办公实战",
     "items": [
       { "label": "整理混乱文件夹", "href": "/office-01.html", "key": "office-01" },
@@ -142,12 +131,6 @@
       { "label": "会员积分讲得不生硬", "href": "/office-07.html", "key": "office-07" },
       { "label": "直播回放拆成剪辑清单", "href": "/office-08.html", "key": "office-08" },
       { "label": "办公实战 · 8 个真实场景", "href": "/office.html", "key": "office" }
-    ]
-  },
-  {
-    "group": "其他",
-    "items": [
-      { "label": "首页", "href": "/index.html", "key": "index" }
     ]
   }
 ]
